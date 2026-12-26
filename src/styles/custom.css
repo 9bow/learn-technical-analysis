@@ -43,24 +43,32 @@
   padding-block: 2rem;
 }
 
-/* 이미지가 없는 Hero는 Starlight의 빈 이미지 열을 만들지 않는다. */
-@media (min-width: 50rem) {
-  .hero:not(:has(> img, > .hero-html)) { grid-template-columns: minmax(0, 1fr); }
-  .hero:not(:has(> img, > .hero-html)) .copy > * { max-width: none; }
+/* Size the copy against its own column, including layouts with artwork. */
+.hero:not(:has(> img, > .hero-html)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero .copy {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.hero h1,
+.hero .tagline {
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 6.25cqi, 4.5rem);
   line-height: 1.1;
-  word-break: keep-all;
-  overflow-wrap: break-word;
 }
 
 .hero .tagline {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 1.8cqi, 1.25rem);
   line-height: 1.6;
-  word-break: keep-all;
-  overflow-wrap: break-word;
 }
 
 @media (min-width: 50rem) {
