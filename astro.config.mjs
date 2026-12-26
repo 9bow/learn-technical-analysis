@@ -36,39 +36,39 @@ export default defineConfig({
       sidebar: [
         {
           label: '기초',
-          autogenerate: { directory: '01-fundamentals' },
+          items: [{ autogenerate: { directory: '01-fundamentals' } }],
         },
         {
           label: '추세 분석',
-          autogenerate: { directory: '02-trend-analysis' },
+          items: [{ autogenerate: { directory: '02-trend-analysis' } }],
         },
         {
           label: '차트 패턴',
-          autogenerate: { directory: '03-chart-patterns' },
+          items: [{ autogenerate: { directory: '03-chart-patterns' } }],
         },
         {
           label: '보조 지표',
-          autogenerate: { directory: '04-indicators' },
+          items: [{ autogenerate: { directory: '04-indicators' } }],
         },
         {
           label: '캔들스틱 패턴',
-          autogenerate: { directory: '05-candlestick-patterns' },
+          items: [{ autogenerate: { directory: '05-candlestick-patterns' } }],
         },
         {
           label: '고급 기법',
-          autogenerate: { directory: '06-advanced' },
+          items: [{ autogenerate: { directory: '06-advanced' } }],
         },
         {
           label: '리스크 관리',
-          autogenerate: { directory: '07-risk-management' },
+          items: [{ autogenerate: { directory: '07-risk-management' } }],
         },
         {
           label: '가상자산',
-          autogenerate: { directory: '08-crypto' },
+          items: [{ autogenerate: { directory: '08-crypto' } }],
         },
         {
           label: '퀀트 전략',
-          autogenerate: { directory: '09-quant-strategies' },
+          items: [{ autogenerate: { directory: '09-quant-strategies' } }],
         },
       ],
       customCss: ['./src/styles/custom.css'],
