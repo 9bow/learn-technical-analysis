@@ -53,8 +53,8 @@ export default function Quiz({ section, title }: QuizProps) {
 
   const loadQuiz = async () => {
     try {
-      const base = import.meta.env.BASE_URL || '/';
-      const res = await fetch(`${base}data/quiz/${section}.json`);
+      const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+      const res = await fetch(`${base}/data/quiz/${section}.json`);
       if (!res.ok) throw new Error('Failed to load');
       const data: Question[] = await res.json();
       setQuestions(data);
