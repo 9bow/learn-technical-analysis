@@ -21,10 +21,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 10
+      - name: Install pnpm
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/pnpm" --ignore-scripts --no-audit --no-fund pnpm@10.34.10
+          echo "$RUNNER_TEMP/pnpm/bin" >> "$GITHUB_PATH"
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -35,8 +35,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Approve build scripts
-        run: pnpm approve-builds esbuild sharp
 
       - name: Build
         run: pnpm build
