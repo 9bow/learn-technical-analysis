@@ -44,7 +44,7 @@ import IndicatorOverlay from '../../../components/charts/IndicatorOverlay';
 
 ## 1. 볼린저 밴드 (Bollinger Bands)
 
-볼린저 밴드는 John Bollinger가 1980년대에 개발한 지표로, 이동평균선을 중심으로 위아래에 표준편차 기반의 밴드를 형성합니다. [Investopedia](https://www.investopedia.com/terms/b/bollingerbands.asp)에 따르면 볼린저 밴드는 가격의 상대적 고저와 변동성을 동시에 측정합니다.
+볼린저 밴드는 John Bollinger가 1980년대에 개발한 지표로, 이동평균선을 중심으로 위아래에 표준편차 기반의 밴드를 형성합니다. 변동성이 커지면 [밴드가 넓어지고, 작아지면 좁아집니다](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/bollinger-bands).
 
 ### 공식
 
@@ -70,8 +70,6 @@ $$\text{Lower Band} = \text{Middle Band} - K \times \sigma_N$$
 ### 스퀴즈 (Squeeze) 현상
 
 스퀴즈는 볼린저 밴드가 매우 좁아지는 현상으로, 변동성이 극도로 낮아진 상태를 나타냅니다. 변동성은 뭉쳐 나타나고 평균으로 돌아가는 성질이 있어 이후 확장을 기대하지만, 시점과 방향은 알려주지 않습니다.
-
-[BabyPips](https://www.babypips.com/learn/forex/bollinger-bands)에 따르면 스퀴즈는 "폭풍 전의 고요"와 같습니다.
 
 $$Bandwidth = \frac{\text{Upper Band} - \text{Lower Band}}{\text{Middle Band}} \times 100$$
 

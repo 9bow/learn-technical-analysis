@@ -1,18 +1,28 @@
 ---
 title: 투자심리와 계절성
-description: 풋/콜 비율, 변동성지수, 신용융자와 예탁금, 설문조사로 투자심리를 읽는 방법과 계절성 및 주기 분석의 통계적 한계를 학습합니다.
+description: 풋/콜 비율, 변동성지수, 미결제약정과 COT 보고서, 공매도 잔고, 신용융자와 예탁금, 설문조사로 투자심리를 읽는 방법과 계절성 및 주기 분석의 통계적 한계를 학습합니다.
 sidebar:
   order: 13
 learning_objectives:
   - "가격 기반 지표와 심리 지표의 차이를 설명할 수 있다"
   - "풋/콜 비율과 신용융자 대비 예탁금 비율을 계산할 수 있다"
+  - "COT 보고서의 순포지션을 미결제약정 대비 비율로 계산할 수 있다"
   - "극단적인 심리 지표를 매매 신호로 바로 쓰기 어려운 이유를 설명할 수 있다"
   - "계절성 주장에 필요한 표본과 이상치 점검을 적용할 수 있다"
 prerequisites: ["06-advanced/market-breadth", "06-advanced/evidence-and-limits"]
-estimated_minutes: 35
+estimated_minutes: 45
 references:
   - title: "Put/Call Ratio - StockCharts ChartSchool"
     url: "https://chartschool.stockcharts.com/table-of-contents/market-indicators/put-call-ratio"
+    accessed: "2026-12-31"
+  - title: "CFTC - Commitments of Traders Explanatory Notes"
+    url: "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm"
+    accessed: "2026-12-31"
+  - title: "한국거래소 정보데이터시스템 - 공매도 잔고 보고·공시제도"
+    url: "https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT314.jsp"
+    accessed: "2026-12-31"
+  - title: "Stock Market Cycles - StockCharts ChartSchool"
+    url: "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/stock-market-cycles"
     accessed: "2026-12-31"
   - title: "AAII Investor Sentiment Survey"
     url: "https://www.aaii.com/sentimentsurvey"
@@ -39,6 +49,8 @@ references:
 |---|---|---|---|
 | 풋/콜 비율 | 옵션 거래량 | 하락 대비 수요 증가 | 헤지와 방향성 매매를 구분하지 못함 |
 | VIX, VKOSPI | 지수옵션 가격 | 큰 변동을 예상 | 방향이 아니라 변동의 크기를 나타냄 |
+| COT 순포지션 | 미국 선물 보유 현황 | 투기 거래자의 순매수 증가 | 분류가 넓고 발표가 늦음 |
+| 공매도 잔고 | 갚지 않은 공매도 수량 | 하락 예상 또는 헤지 증가 | 헤지와 방향성 매매를 구분하지 못함 |
 | 신용거래융자 잔고 | 빌린 돈으로 산 주식 | 레버리지 증가 | 시장 규모와 함께 커짐 |
 | 투자자예탁금 | 증권계좌의 대기 자금 | 매수 여력 증가 | 매도 대금도 포함됨 |
 | 투자자 설문 | 응답 비율 | 낙관 또는 비관 | 응답과 실제 매매가 다를 수 있음 |
@@ -53,7 +65,34 @@ $$\text{풋/콜 비율} = \frac{\text{풋옵션 거래량}}{\text{콜옵션 거�
 
 VIX는 S&P 500 옵션 가격에서, VKOSPI는 코스피200 옵션 가격에서 앞으로 30일의 기대 변동성을 연율로 계산합니다. 값이 20이면 연 20%의 변동성을 뜻합니다. 30일 기준으로 바꾸면 $20\% \times \sqrt{30/365} \approx 5.7\%$입니다. 이는 한 달 등락의 표준편차에 해당하며, 하락 확률이나 하락 폭의 예측이 아닙니다.
 
-높은 값이 바닥을 뜻하지도 않습니다. VKOSPI는 2026년 6월 9일에 [91.23으로 마감](https://mobile.newsis.com/view/NISX20260610_0003663138)해 처음으로 90을 넘었습니다. 과거의 최고치를 "더 오를 수 없는 기준"으로 삼은 규칙은 이런 구간에서 너무 일찍 진입합니다. VIX를 사용한 규칙의 검증 방법은 [변동성 전략](/learn-technical-analysis/09-quant-strategies/volatility/)에서 다룹니다.
+높은 값이 바닥을 뜻하지도 않습니다. VKOSPI는 2026년 6월 9일에 [91.23으로 마감](https://mobile.newsis.com/view/NISX20260610_0003663138)해 처음으로 90을 넘었습니다. 과거의 최고치를 "더 오를 수 없는 기준"으로 삼은 규칙은 이런 구간에서 너무 일찍 진입합니다. 내재변동성과 실제로 나타난 변동성의 차이를 변동성 위험 프리미엄이라고 합니다. [연준 연구진의 논문](https://www.federalreserve.gov/pubs/feds/2007/200711/200711abs.html)은 1990~2005년 미국 자료에서 이 차이가 클 때 이후 분기의 초과수익률이 높았다고 보고했습니다. 이 결과는 고빈도 자료로 계산한 분산을 사용했으므로, 일봉으로 만든 단순한 규칙에 그대로 적용할 수 없습니다.
+
+VIX를 사용한 규칙의 검증 방법은 [변동성 전략](/learn-technical-analysis/09-quant-strategies/volatility/)에서 다룹니다.
+
+### 미결제약정과 COT 보고서
+
+미결제약정은 아직 청산되지 않은 선물이나 옵션 계약의 수입니다. 매수 포지션의 합과 매도 포지션의 합은 [항상 같습니다](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm). 따라서 미결제약정이 늘었다는 사실만으로 매수세가 강하다고 말할 수 없습니다. 가격과 함께 보면 움직임이 새 계약으로 생겼는지, 기존 계약의 정리로 생겼는지 추정할 수 있습니다.
+
+| 가격 | 미결제약정 | 흔한 해석 |
+|---|---|---|
+| 상승 | 증가 | 새 포지션이 늘며 상승 |
+| 상승 | 감소 | 기존 매도 포지션의 환매가 상승에 기여 |
+| 하락 | 증가 | 새 포지션이 늘며 하락 |
+| 하락 | 감소 | 기존 매수 포지션의 청산이 하락에 기여 |
+
+미국 상품선물거래위원회(CFTC)의 COT(Commitments of Traders) 보고서는 선물 보유자를 나누어 매주 공개합니다. 기본 보고서는 헤지 목적의 상업 거래자, 그 밖의 비상업 거래자, 보고 기준에 못 미치는 거래자로 구분합니다. 비상업 순포지션은 시장 규모에 따라 달라지므로 비율로 바꿔 비교합니다.
+
+$$\text{순포지션 비율} = \frac{\text{비상업 매수} - \text{비상업 매도}}{\text{미결제약정}}$$
+
+비상업 매수가 12만 계약, 매도가 9만 계약, 미결제약정이 30만 계약이면 비율은 +10%입니다. 이 값이 과거 분포에서 어느 위치에 있는지 봅니다.
+
+보고서는 기준일 뒤 [3영업일째](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm)에 나옵니다. 백테스트에서 기준일의 값을 그날 알았다고 가정하면 미래 정보가 섞입니다. 상업 거래자라는 분류도 거래의 의도를 증명하지는 않습니다.
+
+### 공매도 잔고
+
+공매도 잔고는 빌려서 판 뒤 아직 갚지 않은 수량입니다. 잔고가 많으면 하락을 예상하는 투자자가 많다고 볼 수 있지만, 가격이 오를 때 되사는 수요가 될 수도 있습니다. 차익거래와 헤지에서 나온 잔고도 섞여 있습니다.
+
+국내에서는 순보유잔고가 음수인 투자자 가운데 그 크기가 상장주식수의 0.01% 이상이면서 평가액이 1억 원 이상이거나, 비율과 관계없이 평가액이 10억 원 이상이면 [보고와 공시 의무](https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT314.jsp)가 생깁니다. 거래소는 보고된 자료를 종목별로 합산해 제공합니다. 공시는 의무 발생일부터 [2일째 되는 날 오후 6시 이후](https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT307.jsp)에 나오므로 당일에는 이틀 전 자료까지만 볼 수 있습니다. 공시 기준은 2024년 12월 1일에 0.5%에서 바뀌었으므로, 대량보유자 공시의 건수를 그 전후로 바로 비교하지 않습니다.
 
 ### 신용거래융자와 투자자예탁금
 
@@ -94,6 +133,16 @@ VIX는 S&P 500 옵션 가격에서, VKOSPI는 코스피200 옵션 가격에서 �
 
 주기 분석은 저점 사이의 간격이나 정책 일정에서 반복되는 흐름을 찾습니다. 미국 대통령 임기의 4년 주기가 대표적입니다. 이 주기는 1928년부터 세어도 약 24번만 관측됩니다. 그 사이에 금융 제도와 시장 구조도 크게 바뀌었습니다.
 
+주기 분석에서 쓰는 [기본 개념](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/stock-market-cycles)은 다음과 같습니다.
+
+- **길이**: 보통 저점에서 다음 저점까지의 기간으로 잽니다.
+- **배음(harmonics)**: 긴 주기가 같은 길이의 짧은 주기로 나뉜다는 생각입니다. 40주 주기를 20주 주기 둘로 보는 식입니다.
+- **중첩(nesting)**: 길이가 다른 여러 주기의 저점이 같은 시기에 모이는 것입니다.
+- **이동(translation)**: 고점이 주기의 한가운데에서 벗어나는 것입니다. 강세장에서는 고점이 뒤쪽에, 약세장에서는 앞쪽에 나타나는 경향이 있다고 봅니다.
+- **반전(inversion)**: 저점이 예상된 때에 고점이 나타나거나 저점을 건너뛰는 것입니다.
+
+주기는 길이가 바뀌거나 한동안 사라질 수 있습니다. 배음과 반전까지 모두 허용하면 거의 모든 차트를 사후에 설명할 수 있으므로 검증이 더 중요합니다.
+
 저점의 간격으로 다음 저점을 예측할 때는 허용 오차를 먼저 적습니다. 저점 간격이 38, 45, 41일이었다면 평균은 약 41일입니다. 실제 저점이 35일이나 50일 뒤에 나와도 주기가 맞았다고 해석하면 틀릴 수 없는 예측이 됩니다. 틀릴 조건이 없는 예측은 검증할 수 없습니다.
 
 ## 활용 방법
@@ -102,13 +151,14 @@ VIX는 S&P 500 옵션 가격에서, VKOSPI는 코스피200 옵션 가격에서 �
 2. 심리 지표가 자신의 과거 분포에서 어느 위치에 있는지 계산합니다. 그 시점까지의 자료만 사용합니다.
 3. 극단이면 방향을 예측하기보다 신규 포지션의 크기나 손절 거리를 다시 점검합니다.
 4. 진입은 별도로 검증한 가격 규칙으로 결정합니다.
-5. 자료의 발표 시점을 기록합니다. 신용융자와 설문은 기준일보다 늦게 공개되므로 기준일의 값으로 그날 매매했다고 가정하지 않습니다.
+5. 자료의 발표 시점을 기록합니다. COT, 공매도 잔고, 신용융자, 설문은 기준일보다 늦게 공개되므로 기준일의 값으로 그날 매매했다고 가정하지 않습니다.
 
 ## 핵심 요약
 
 - 심리 지표는 투자자의 포지션과 태도를 추정하며, 극단이 끝나는 시점은 알려 주지 않습니다.
 - 풋/콜 비율은 옵션의 종류에 따라 평상시 수준이 다릅니다.
 - 변동성지수는 기대되는 변동의 크기이며 방향이 아닙니다.
+- 미결제약정의 증가는 매수세의 증가와 다릅니다. COT와 공매도 잔고는 며칠 늦게 공개됩니다.
 - 신용융자는 절대 금액보다 예탁금이나 시가총액 대비 비율로 비교합니다.
 - 계절성과 주기는 표본이 적고 이상치에 민감하므로 단독 신호로 사용하지 않습니다.
 
@@ -116,6 +166,11 @@ VIX는 S&P 500 옵션 가격에서, VKOSPI는 코스피200 옵션 가격에서 �
 
 - [Put/Call Ratio - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/market-indicators/put-call-ratio)
 - [한국형 변동성지수 - 재정경제부 시사경제용어사전](https://mofe.go.kr/sisa/dictionary/detail?idx=2857)
+- [CFTC - About the COT Reports](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm)
+- [CFTC - COT Explanatory Notes](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm)
+- [한국거래소 - 공매도 잔고 보고·공시제도](https://data.krx.co.kr/contents/MDC/STAT/srt/MDCSTAT314.jsp)
+- [Bollerslev & Zhou - Expected Stock Returns and Variance Risk Premia(연준 논문 초록)](https://www.federalreserve.gov/pubs/feds/2007/200711/200711abs.html)
+- [Stock Market Cycles - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/stock-market-cycles)
 - [금융투자협회 종합통계서비스](https://freesis.kofia.or.kr/)
 - [AAII Investor Sentiment Survey](https://www.aaii.com/sentimentsurvey)
 - [Bouman & Jacobsen (2002)](https://econpapers.repec.org/RePEc:aea:aecrev:v:92:y:2002:i:5:p:1618-1635)

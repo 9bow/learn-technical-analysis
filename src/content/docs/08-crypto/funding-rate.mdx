@@ -11,6 +11,9 @@ learning_objectives:
 prerequisites: ["what-is-ta"]
 estimated_minutes: 42
 references:
+  - title: "OKX - Perpetual funding fee mechanism"
+    url: "https://www.okx.com/help/perps-funding-fee-mechanism"
+    accessed: "2026-12-31"
   - title: "Bybit - Funding Fee Calculation"
     url: "https://www.bybit.com/en/help-center/article/Funding-fee-calculation"
     accessed: "2026-10-23"
@@ -76,7 +79,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 - 연간 환산 시: 0.1% × 3회 × 365일 = 109.5% APR
 ```
 
->**핵심**: 펀딩비는 시장 참여자들이 선물 가격을 현물 가격 근처에 유지하도록 경제적으로 유인하는 자기조정 메커니즘입니다 [Bybit Learn, 2026].
+>**핵심**: 펀딩비는 시장 참여자들이 선물 가격을 현물 가격 근처에 유지하도록 경제적으로 유인하는 [자기조정 메커니즘](https://www.okx.com/help/perps-funding-fee-mechanism)입니다.
 
 ---
 
@@ -145,7 +148,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ### 펀딩비 구성 요소
 
-펀딩비율(F)과 지급 금액을 구분합니다. 아래는 [Bybit 공식 계산 규칙](https://www.bybit.com/en/help-center/article/Introduction-to-Funding-Rate)의 설명용 예제입니다. `clamp(x, 하한, 상한)`은 값을 그 구간으로 제한합니다.
+펀딩비율(F)과 지급 금액을 구분합니다. 아래는 [OKX 공식 계산 규칙](https://www.okx.com/help/perps-funding-fee-mechanism)에서 정산 주기가 8시간인 경우의 식입니다. 주기가 N시간이면 상하한을 적용하기 전에 8/N으로 나눕니다. `clamp(x, 하한, 상한)`은 값을 그 구간으로 제한합니다.
 
 $$F = \operatorname{clamp}\left(P + \operatorname{clamp}(I-P,-0.05\%,+0.05\%),F_{min},F_{max}\right)$$
 
@@ -160,7 +163,7 @@ P는 호가창의 일정 명목금액을 체결하는 영향 매수·매도 가�
 외부 상한 0.10%를 가정하면 최종 F = 0.10%
 ```
 
-±0.05%는 이 예제의 내부 조정 범위이며 최종 펀딩비 상하한과 다릅니다. 2026-05-22 Bybit 안내는 정산 때 상하한에 도달한 계약의 정산 주기를 1시간으로 전환한다고 명시합니다. 현재 계약 상세에서 주기와 상하한을 확인합니다.
+±0.05%는 이 예제의 내부 조정 범위이며 최종 펀딩비 상하한과 다릅니다. OKX는 정산 주기를 1·2·4·8시간으로 두며, 시장 상황에 따라 정산 시각과 상하한을 실시간으로 조정할 수 있다고 명시합니다. 현재 계약 상세에서 주기와 상하한을 확인합니다.
 
 ### 펀딩비 지급 금액 계산
 
@@ -369,7 +372,7 @@ Step 4: 펀딩비 수익 수령
 | 상하한 | 위험 구간과 거래소의 동적 변경 규칙 |
 | 지급 금액 | 정산 시 표시가격 × 계약 수량 × 확정 비율 (선형 USDT 예시) |
 
-[Bybit 공식 안내](https://www.bybit.com/en/help-center/article/Funding-fee-calculation)는 계약별 주기가 다르며 동적 변경이 가능하다고 설명합니다. [Binance 안내](https://www.binance.com/en/support/faq/detail/360033525031)도 계약 상세와 현행 규정을 확인하도록 명시합니다.
+[OKX 공식 안내](https://www.okx.com/help/perps-funding-fee-mechanism)는 계약별 주기가 다르며 실시간 변경이 가능하다고 설명합니다. 거래소마다 규칙이 다르므로 이용하는 거래소의 계약 상세를 확인합니다.
 
 ---
 
@@ -405,6 +408,8 @@ Step 4: 펀딩비 수익 수령
 - [Binance Academy - What Is Funding Rate in Crypto](https://academy.binance.com/en/articles/what-is-a-perpetual-futures-contract)
 - [Bybit Learn - Funding Rate Explained](https://learn.bybit.com/trading/what-is-funding-rate-crypto/)
 - [CoinGlass - Funding Rate Data](https://www.coinglass.com/FundingRate)
+
+- [OKX - Perpetual funding fee mechanism](https://www.okx.com/help/perps-funding-fee-mechanism)
 
 - [Bybit - Introduction to Funding Rate](https://www.bybit.com/en/help-center/article/Introduction-to-Funding-Rate)
 

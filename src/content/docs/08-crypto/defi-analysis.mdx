@@ -15,9 +15,9 @@ references:
   - title: "Uniswap Developers - Protocols Overview"
     url: "https://developers.uniswap.org/docs/protocols/overview"
     accessed: "2026-10-23"
-  - title: "Uniswap Labs - Liquidity Provider Fees"
-    url: "https://support.uniswap.org/hc/en-us/articles/20901935681677-What-is-a-liquidity-provider-LP-fee"
-    accessed: "2026-10-23"
+  - title: "Uniswap Docs - Fees"
+    url: "https://docs.uniswap.org/contracts/v2/concepts/advanced-topics/fees"
+    accessed: "2026-12-31"
   - title: "DefiLlama - DeFi TVL·수수료 데이터"
     url: "https://defillama.com"
     accessed: "2026-03-21"
@@ -323,7 +323,7 @@ USDC: 200,000,000,000 / 9,990 ≈ 20,020,020.02 USDC
 
 ### 수수료 구조
 
-스왑의 총 수수료와 LP 귀속분, 프로토콜 귀속분을 구분합니다. [Uniswap Labs 공식 안내](https://support.uniswap.org/hc/en-us/articles/20901935681677-What-is-a-liquidity-provider-LP-fee)를 2026-10-23에 확인하면 v2의 0.30%는 LP 0.25%와 프로토콜 0.05%로 나뉩니다. 일부 v3 풀에도 프로토콜 수수료가 적용됩니다. 버전·체인·풀의 실제 활성 상태를 따로 확인합니다.
+스왑의 총 수수료와 LP 귀속분, 프로토콜 귀속분을 구분합니다. [Uniswap 개발자 문서](https://docs.uniswap.org/contracts/v2/concepts/advanced-topics/fees)에 따르면 2025년 12월부터 프로토콜 수수료가 활성화됐습니다. v2에서는 스왑 수수료 0.30%의 1/6이 프로토콜로 가므로 LP 0.25%와 프로토콜 0.05%로 나뉩니다. v3도 LP 몫에서 떼지만, v4에서는 스왑 이용자가 내는 금액에 더해집니다. 버전·체인·풀의 실제 활성 상태를 따로 확인합니다.
 
 [현행 Uniswap 문서](https://developers.uniswap.org/docs/protocols/overview)는 v4의 훅과 동적 수수료도 다룹니다. 이 장의 v2 수식은 기초 모형이며 현행 모든 풀의 수수료·가격 공식을 대표하지 않습니다.
 
@@ -585,7 +585,7 @@ ETH 가격이 2,500으로 상승 시:
 - [Impermanent Loss Explained - Binance Academy](https://academy.binance.com/en/articles/impermanent-loss-explained)
 - [DeFi Valuation Frameworks - Messari](https://messari.io/report/defi-valuation-frameworks)
 
-- [Uniswap Labs - Liquidity Provider Fees](https://support.uniswap.org/hc/en-us/articles/20901935681677-What-is-a-liquidity-provider-LP-fee)
+- [Uniswap Docs - Fees](https://docs.uniswap.org/contracts/v2/concepts/advanced-topics/fees)
 
 - [Uniswap Developers - Protocols Overview](https://developers.uniswap.org/docs/protocols/overview)
 
