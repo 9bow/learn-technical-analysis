@@ -86,3 +86,7 @@ RSI 초기 평균, 켈리·피보나치·비영구적 손실 퀴즈 정답, Wild
 - 지표 계산 로직: `src/lib/indicators.ts`
 - 다이어그램 자산: `public/images/diagrams/`
 - 사이트 설정: `astro.config.mjs`
+
+## 라이선스
+
+이 저장소의 문서와 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 인용하거나 링크한 외부 자료의 권리는 각 저작권자에게 있습니다.
