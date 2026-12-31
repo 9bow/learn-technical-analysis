@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
+import { createChart, CandlestickSeries, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
 import { useChartTheme, useResponsiveHeight, getChartOptions, getThemeColors } from './useChartTheme';
 
 interface BeforeAfterProps {
@@ -49,7 +49,7 @@ export default function BeforeAfter({
       ...getChartOptions(getThemeColors()),
     });
 
-    const series = chart.addCandlestickSeries({
+    const series = chart.addSeries(CandlestickSeries, {
       upColor: '#22c55e',
       downColor: '#ef4444',
       borderDownColor: '#ef4444',

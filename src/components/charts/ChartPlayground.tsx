@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
+import { createChart, CandlestickSeries, HistogramSeries, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
 import { useChartTheme, useResponsiveHeight, getChartOptions, getThemeColors } from './useChartTheme';
 
 const DATASETS = [
@@ -47,7 +47,7 @@ export default function ChartPlayground({ height = 500 }: ChartPlaygroundProps) 
 
     chartRef.current = chart;
 
-    const candleSeries = chart.addCandlestickSeries({
+    const candleSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#22c55e',
       downColor: '#ef4444',
       borderDownColor: '#ef4444',
@@ -58,7 +58,7 @@ export default function ChartPlayground({ height = 500 }: ChartPlaygroundProps) 
     candleSeries.setData(data);
 
     if (showVolume) {
-      const volumeSeries = chart.addHistogramSeries({
+      const volumeSeries = chart.addSeries(HistogramSeries, {
         priceFormat: { type: 'volume' },
         priceScaleId: 'volume',
       });

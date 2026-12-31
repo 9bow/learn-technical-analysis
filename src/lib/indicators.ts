@@ -301,6 +301,75 @@ export function calcADX(data: CandlestickData<Time>[], period = 14): ADXResult {
   return { adx: adxArr, plusDI: plusDIArr, minusDI: minusDIArr };
 }
 
+// Wilder's Parabolic SAR. The next SAR may not enter the range of the last two bars,
+// and a touch of the SAR by the high or low reverses the trend.
+export function calcPSAR(data: CandlestickData<Time>[], step = 0.02, max = 0.2): IndicatorPoint[] {
+  if (data.length < 2) return [];
+
+  let isUp = data[1].close >= data[0].close;
+  let sar = isUp ? data[0].low : data[0].high;
+  let ep = isUp ? Math.max(data[0].high, data[1].high) : Math.min(data[0].low, data[1].low);
+  let af = step;
+  const result: IndicatorPoint[] = [{ time: data[1].time, value: sar }];
+
+  for (let i = 2; i < data.length; i++) {
+    const { high, low, time } = data[i];
+    const next = sar + af * (ep - sar);
+    sar = isUp
+      ? Math.min(next, data[i - 1].low, data[i - 2].low)
+      : Math.max(next, data[i - 1].high, data[i - 2].high);
+
+    const isReversed = isUp ? low <= sar : high >= sar;
+    if (isReversed) {
+      isUp = !isUp;
+      sar = isUp ? Math.min(ep, low) : Math.max(ep, high);
+      ep = isUp ? high : low;
+      af = step;
+    } else if (isUp ? high > ep : low < ep) {
+      ep = isUp ? high : low;
+      af = Math.min(af + step, max);
+    }
+    result.push({ time, value: sar });
+  }
+
+  return result;
+}
+
+export interface IchimokuResult {
+  tenkan: IndicatorPoint[];
+  kijun: IndicatorPoint[];
+  spanA: IndicatorPoint[];
+  spanB: IndicatorPoint[];
+  chikou: IndicatorPoint[];
+}
+
+/** Ichimoku lines (9, 26, 52). Spans that would fall after the last bar are left out. */
+export function calcIchimoku(data: CandlestickData<Time>[], shift = 26): IchimokuResult {
+  const midpoint = (end: number, period: number): number | null => {
+    if (end < period - 1) return null;
+    const bars = data.slice(end - period + 1, end + 1);
+    return (Math.max(...bars.map((d) => d.high)) + Math.min(...bars.map((d) => d.low))) / 2;
+  };
+  const line = (valueAt: (i: number) => number | null, offset = 0): IndicatorPoint[] =>
+    data.flatMap((_, i) => {
+      const target = data[i + offset];
+      const value = valueAt(i);
+      return target && value !== null ? [{ time: target.time, value }] : [];
+    });
+
+  return {
+    tenkan: line((i) => midpoint(i, 9)),
+    kijun: line((i) => midpoint(i, 26)),
+    spanA: line((i) => {
+      const tenkan = midpoint(i, 9);
+      const kijun = midpoint(i, 26);
+      return tenkan === null || kijun === null ? null : (tenkan + kijun) / 2;
+    }, shift),
+    spanB: line((i) => midpoint(i, 52), shift),
+    chikou: line((i) => data[i].close, -shift),
+  };
+}
+
 export function calcOBV(data: CandlestickData<Time>[]): IndicatorPoint[] {
   if (data.length === 0) return [];
 

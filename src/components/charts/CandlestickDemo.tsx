@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
+import { createChart, CandlestickSeries, LineSeries, BarSeries, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
 import { useChartTheme, useResponsiveHeight, getChartOptions, getThemeColors } from './useChartTheme';
 
 interface CandlestickDemoProps {
@@ -43,7 +43,7 @@ export default function CandlestickDemo({
     chartRef.current = chart;
 
     if (chartType === 'candlestick') {
-      const series = chart.addCandlestickSeries({
+      const series = chart.addSeries(CandlestickSeries, {
         upColor: '#22c55e',
         downColor: '#ef4444',
         borderDownColor: '#ef4444',
@@ -53,13 +53,13 @@ export default function CandlestickDemo({
       });
       series.setData(data);
     } else if (chartType === 'line') {
-      const series = chart.addLineSeries({
+      const series = chart.addSeries(LineSeries, {
         color: '#3b82f6',
         lineWidth: 2,
       });
       series.setData(data.map((d) => ({ time: d.time, value: d.close })));
     } else {
-      const series = chart.addBarSeries({
+      const series = chart.addSeries(BarSeries, {
         upColor: '#22c55e',
         downColor: '#ef4444',
       });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
+import { createChart, createSeriesMarkers, CandlestickSeries, type IChartApi, type CandlestickData, type Time } from 'lightweight-charts';
 import { useChartTheme, useResponsiveHeight, getChartOptions, getThemeColors } from './useChartTheme';
 
 interface Annotation {
@@ -51,7 +51,7 @@ export default function PatternHighlight({
 
     chartRef.current = chart;
 
-    const series = chart.addCandlestickSeries({
+    const series = chart.addSeries(CandlestickSeries, {
       upColor: '#22c55e',
       downColor: '#ef4444',
       borderDownColor: '#ef4444',
@@ -76,7 +76,7 @@ export default function PatternHighlight({
           },
         ];
       });
-      series.setMarkers(markers);
+      createSeriesMarkers(series, markers);
     }
 
     chart.timeScale().fitContent();

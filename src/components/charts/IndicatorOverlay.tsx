@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { createChart, type IChartApi, type CandlestickData, type Time, type ISeriesApi } from 'lightweight-charts';
+import { createChart, CandlestickSeries, LineSeries, type IChartApi, type CandlestickData, type Time, type ISeriesApi } from 'lightweight-charts';
 import { useChartTheme, useResponsiveHeight, getChartOptions, getThemeColors } from './useChartTheme';
-import { calcSMA, calcEMA, calcBollingerBands } from '../../lib/indicators';
+import { calcSMA, calcEMA, calcBollingerBands, calcIchimoku, calcPSAR, calcRSI, calcStochastic } from '../../lib/indicators';
 
-type IndicatorType = 'sma20' | 'sma50' | 'ema20' | 'bb';
+type IndicatorType = 'sma20' | 'sma50' | 'ema20' | 'bb' | 'psar' | 'ichimoku' | 'rsi' | 'stochastic';
 
 interface IndicatorOverlayProps {
   dataset?: string;
@@ -17,6 +17,10 @@ const INDICATOR_CONFIG: Record<IndicatorType, { label: string; color: string }> 
   sma50: { label: 'SMA 50', color: '#8b5cf6' },
   ema20: { label: 'EMA 20', color: '#06b6d4' },
   bb: { label: '볼린저 밴드', color: '#ec4899' },
+  psar: { label: '파라볼릭 SAR', color: '#3b82f6' },
+  ichimoku: { label: '일목균형표', color: '#0ea5e9' },
+  rsi: { label: 'RSI 14', color: '#8b5cf6' },
+  stochastic: { label: '스토캐스틱 (14, 3)', color: '#3b82f6' },
 };
 
 export default function IndicatorOverlay({
@@ -54,7 +58,7 @@ export default function IndicatorOverlay({
 
     chartRef.current = chart;
 
-    const candleSeries = chart.addCandlestickSeries({
+    const candleSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#22c55e',
       downColor: '#ef4444',
       borderDownColor: '#ef4444',
@@ -69,35 +73,66 @@ export default function IndicatorOverlay({
     activeIndicators.forEach((indicator) => {
       if (indicator === 'bb') {
         const bb = calcBollingerBands(data);
-        const upperSeries = chart.addLineSeries({
+        const upperSeries = chart.addSeries(LineSeries, {
           color: INDICATOR_CONFIG.bb.color,
           lineWidth: 1,
           lineStyle: 2,
         });
         upperSeries.setData(bb.upper);
 
-        const middleSeries = chart.addLineSeries({
+        const middleSeries = chart.addSeries(LineSeries, {
           color: INDICATOR_CONFIG.bb.color,
           lineWidth: 1,
         });
         middleSeries.setData(bb.middle);
 
-        const lowerSeries = chart.addLineSeries({
+        const lowerSeries = chart.addSeries(LineSeries, {
           color: INDICATOR_CONFIG.bb.color,
           lineWidth: 1,
           lineStyle: 2,
         });
         lowerSeries.setData(bb.lower);
+      } else if (indicator === 'ichimoku') {
+        const ichimoku = calcIchimoku(data);
+        const lines = [
+          { title: '전환선', color: '#0ea5e9', points: ichimoku.tenkan },
+          { title: '기준선', color: '#f97316', points: ichimoku.kijun },
+          { title: '선행A', color: '#22c55e', points: ichimoku.spanA },
+          { title: '선행B', color: '#ef4444', points: ichimoku.spanB },
+          { title: '후행', color: '#a855f7', points: ichimoku.chikou },
+        ];
+        lines.forEach(({ title: lineTitle, color, points }) => {
+          chart.addSeries(LineSeries, { title: lineTitle, color, lineWidth: 1, priceLineVisible: false }).setData(points);
+        });
+      } else if (indicator === 'rsi' || indicator === 'stochastic') {
+        const pane = chart.panes().length;
+        const stochastic = indicator === 'stochastic' ? calcStochastic(data) : null;
+        const lines = stochastic
+          ? [
+              { title: '%K', color: '#3b82f6', points: stochastic.k },
+              { title: '%D', color: '#f97316', points: stochastic.d },
+            ]
+          : [{ title: 'RSI', color: INDICATOR_CONFIG.rsi.color, points: calcRSI(data) }];
+        const levels = stochastic ? [20, 80] : [30, 70];
+        lines.forEach(({ title: lineTitle, color, points }, index) => {
+          const series = chart.addSeries(LineSeries, { title: lineTitle, color, lineWidth: 1, priceLineVisible: false }, pane);
+          series.setData(points);
+          if (index === 0) {
+            levels.forEach((price) => series.createPriceLine({ price, color: '#94a3b8', lineWidth: 1, lineStyle: 2, axisLabelVisible: true }));
+          }
+        });
       } else {
         const config = INDICATOR_CONFIG[indicator];
-        const series = chart.addLineSeries({
+        const series = chart.addSeries(LineSeries, {
           color: config.color,
           lineWidth: 2,
+          ...(indicator === 'psar' && { lineVisible: false, pointMarkersVisible: true, pointMarkersRadius: 2 }),
         });
 
         let indicatorData;
         if (indicator === 'sma20') indicatorData = calcSMA(data, 20);
         else if (indicator === 'sma50') indicatorData = calcSMA(data, 50);
+        else if (indicator === 'psar') indicatorData = calcPSAR(data);
         else indicatorData = calcEMA(data, 20);
 
         series.setData(indicatorData);
