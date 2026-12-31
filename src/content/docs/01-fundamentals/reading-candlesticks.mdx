@@ -15,7 +15,7 @@ references:
     url: "https://www.investopedia.com/terms/c/candlestick.asp"
     accessed: "2026-03-21"
   - title: "Candlesticks - StockCharts ChartSchool"
-    url: "https://school.stockcharts.com/doku.php?id=chart_analysis:introduction_to_candlesticks"
+    url: "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks"
     accessed: "2026-03-21"
   - title: "Japanese Candlesticks - BabyPips"
     url: "https://www.babypips.com/learn/forex/japanese-candlesticks"
@@ -26,7 +26,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ## 개요
 
-캔들스틱 차트(Candlestick Chart)는 18세기 일본의 쌀 선물 거래상 혼마 무네히사(本間宗久)가 개발한 것으로, 서양에는 1990년대 스티브 니슨(Steve Nison)이 소개했습니다. 단순한 선 차트나 바 차트보다 훨씬 많은 정보를 시각적으로 전달하며, 오늘날 대부분의 트레이더가 사용하는 표준 차트 형식입니다
+캔들스틱 차트(Candlestick Chart)는 일본 쌀 시장의 거래 전통에서 나왔습니다. 18세기 상인 혼마 무네히사(本間宗久)의 이름과 함께 소개되는 일이 많지만, 그가 이 표기법을 직접 만들었다는 근거는 약합니다. 서양에는 스티브 니슨(Steve Nison)이 1991년 저서로 널리 알렸습니다. 바 차트와 같은 네 가격을 담으면서 시가와 종가의 관계를 몸통으로 더 빨리 보여주며, 오늘날 대부분의 트레이더가 사용하는 표준 차트 형식입니다
 ([Investopedia](https://www.investopedia.com/terms/c/candlestick.asp)).
 
 캔들 하나는 특정 기간(1분, 1시간, 1일 등) 동안의 가격 움직임 전체를 압축하여 표현합니다. 이 한 개의 캔들에서 그 기간 동안 매수세와 매도세가 어떻게 충돌했는지, 누가 이겼는지를 읽어낼 수 있습니다.
@@ -40,7 +40,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 ### 4가지 핵심 데이터
 
 캔들 하나는 4개의 가격 데이터로 구성됩니다
-([StockCharts](https://school.stockcharts.com/doku.php?id=chart_analysis:introduction_to_candlesticks)):
+([StockCharts](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks)):
 
 | 데이터 | 영어 | 설명 |
 |--------|------|------|
@@ -60,19 +60,21 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
      │  ← 아래 꼬리 (Lower Shadow / Tail)
 ```
 
-**몸통(Body**): 시가와 종가 사이의 직사각형 부분입니다. 몸통의 색깔이 양봉/음봉을 구분합니다.
+**몸통(Body)**: 시가와 종가 사이의 직사각형 부분입니다. 몸통의 색깔이 양봉/음봉을 구분합니다.
 
-**위 꼬리(Upper Shadow/Wick**): 몸통 상단에서 고가까지 이어지는 선입니다. 기간 중 가격이 얼마나 위까지 올랐다가 되돌아왔는지를 보여줍니다.
+**위 꼬리(Upper Shadow/Wick)**: 몸통 상단에서 고가까지 이어지는 선입니다. 기간 중 가격이 얼마나 위까지 올랐다가 되돌아왔는지를 보여줍니다.
 
-**아래 꼬리(Lower Shadow/Tail**): 몸통 하단에서 저가까지 이어지는 선입니다. 기간 중 가격이 얼마나 아래까지 내려갔다가 회복했는지를 보여줍니다.
+**아래 꼬리(Lower Shadow/Tail)**: 몸통 하단에서 저가까지 이어지는 선입니다. 기간 중 가격이 얼마나 아래까지 내려갔다가 회복했는지를 보여줍니다.
 
 ---
 
 ## 양봉과 음봉
 
+아래 그림과 이 사이트의 차트는 해외 관례(양봉 초록, 음봉 빨강)를 따릅니다. 국내 증권사 화면은 보통 양봉이 빨강, 음봉이 파랑입니다.
+
 ### 양봉 (Bullish Candle)
 
-종가가 시가보다높**을 **양봉이 됩니다. 대부분의 차트에서 흰색 또는 초록색으로 표시됩니다.
+종가가 시가보다 **높으면** 양봉입니다. 해외 차트는 흰색이나 초록색, 국내 증권사 차트는 보통 **빨간색**으로 표시합니다.
 
 ```
      │  (위 꼬리)
@@ -87,7 +89,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ### 음봉 (Bearish Candle)
 
-종가가 시가보다낮**을 **음봉이 됩니다. 대부분의 차트에서 검정색 또는 빨간색으로 표시됩니다.
+종가가 시가보다 **낮으면** 음봉입니다. 해외 차트는 검정색이나 빨간색, 국내 증권사 차트는 보통 **파란색**으로 표시합니다.
 
 ```
      │  (위 꼬리)
@@ -108,16 +110,16 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ## 몸통 크기가 말해주는 것
 
-몸통의 크기는 그 기간 동안 매수세와 매도세의힘**의 차이를** 보여줍니다.
+몸통의 크기는 그 기간 동안 매수세와 매도세의 **힘의 차이를** 보여줍니다.
 
 ### 긴 몸통 (Long Body)
 
-**긴 양봉 (Long Bullish Body**):
+**긴 양봉 (Long Bullish Body)**:
 - 강한 매수 압력이 지속된 것을 의미
 - 시가에서 종가까지 거의 쉬지 않고 올라간 경우
 - 예: 시가 50,000원 → 종가 55,000원 (10% 상승)
 
-**긴 음봉 (Long Bearish Body**):
+**긴 음봉 (Long Bearish Body)**:
 - 강한 매도 압력이 지속된 것을 의미
 - 시가에서 종가까지 거의 쉬지 않고 내려간 경우
 - 예: 시가 55,000원 → 종가 50,000원 (약 9% 하락)
@@ -127,17 +129,17 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 시가와 종가의 차이가 작은 경우입니다:
 - 매수세와 매도세가 거의 균형을 이룬 상태
 - 방향성 없는 횡보, 또는 추세 전환 직전의 결정 구간
-- **도지(Doji**): 시가와 종가가 거의 동일한 극단적인 경우
+- **도지(Doji)**: 시가와 종가가 거의 동일한 극단적인 경우
 
 :::tip
-몸통 크기를 판단할 때는 절대적인 가격 차이보다해**당 자산의 평균적인 변동 **과 비교해야 합니다. 같은 2,000원 차이라도 5만원짜리 주식에서는 4% 움직임이지만, 100만원짜리 주식에서는 0.2% 움직임입니다.
+몸통 크기를 판단할 때는 절대적인 가격 차이보다 **해당 자산의 평균적인 변동 폭**과 비교해야 합니다. 같은 2,000원 차이라도 5만원짜리 주식에서는 4% 움직임이지만, 100만원짜리 주식에서는 0.2% 움직임입니다.
 :::
 
 ---
 
 ## 꼬리(그림자) 길이가 말해주는 것
 
-꼬리는 가격이 얼마나 멀리 갔다가 되돌아왔는지를 보여줍니다. 이것은거**부(Rejection**)의 증거입니다.
+꼬리는 가격이 얼마나 멀리 갔다가 되돌아왔는지를 보여줍니다. 이것은 **거부**(Rejection)의 증거입니다.
 
 ### 긴 위 꼬리 (Long Upper Shadow)
 
@@ -177,8 +179,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ### 꼬리가 없거나 매우 짧은 경우
 
-- 위 꼬리 없음: 고가와 종가(양봉) 또는 고가와 시가(음봉)가 동일 → 마감 시점까지 매수/매도 압력이 지속됨
-- 아래 꼬리 없음: 저가와 시가(양봉) 또는 저가와 종가(음봉)가 동일 → 반대 세력이 전혀 회복하지 못함
+- 위 꼬리 없음: 고가와 종가(양봉) 또는 고가와 시가(음봉)가 동일 → 양봉은 고가에서 마감, 음봉은 시가가 곧 고가
+- 아래 꼬리 없음: 저가와 시가(양봉) 또는 저가와 종가(음봉)가 동일 → 양봉은 시가가 곧 저가, 음봉은 저가에서 마감
 
 :::caution
 꼬리의 길이만으로 매매 결정을 내리는 것은 위험합니다. 긴 아래 꼬리가 반등 신호처럼 보여도, 여러 개의 캔들 맥락(앞뒤 캔들들)과 추세, 거래량을 함께 보아야 신뢰도가 높아집니다.
@@ -218,7 +220,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 - 몸통: 4,000원 (전체 범위 5,000원의 80%)
 - 해석: 강한 매수 주도. 시가 근처에서 잠시 흔들렸으나 강하게 상승하여 고가 근처에서 마감. 매수세가 압도적.
 
-**예시 2 — 불확실 캔들 (도지**):
+**예시 2 — 불확실 캔들 (도지)**:
 - 시가: 50,000원
 - 저가: 48,000원 (아래 꼬리 2,000원)
 - 고가: 52,000원 (위 꼬리 2,000원)
@@ -226,7 +228,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 - 몸통: 100원 (전체 범위 4,000원의 2.5%)
 - 해석: 매수세와 매도세가 완전히 균형. 방향성을 잃은 상태. 이전 추세가 강했다면 반전 가능성을 경계해야 함.
 
-**예시 3 — 망치형 캔들 (Hammer**):
+**예시 3 — 망치형 캔들 (Hammer)**:
 - 시가: 50,000원
 - 저가: 46,000원 (아래 꼬리 4,000원)
 - 고가: 50,200원 (위 꼬리 200원)
@@ -245,7 +247,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 - 장기 하락 후 나타난 망치형 → 추세 전환 가능성
 - 횡보 구간 중 나타난 망치형 → 노이즈일 수 있음
 
-항상직**전 10~20개 캔들의 흐름을** 먼저 파악하세요.
+항상 **직전 10~20개 캔들의 흐름을** 먼저 파악하세요.
 
 ### 2. 꼬리를 무시하기
 
@@ -303,18 +305,18 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ## 핵심 요약
 
-1.**캔들은 4개의 데이터(시가·고가·저가·종가)를 하나의 시각 요소로 압축합**니다. 종가 &gt; 시가면 양봉(초록), 종가 &lt; 시가면 음봉(빨강)입니다.
+1. **캔들은 4개의 데이터(시가·고가·저가·종가)를 하나의 시각 요소로 압축**합니다. 종가 &gt; 시가면 양봉, 종가 &lt; 시가면 음봉입니다. 색은 국내(양봉 빨강·음봉 파랑)와 해외(양봉 초록·음봉 빨강)가 다릅니다.
 
-2.**몸통 크기는 힘의 크기를** 나타냅니다. 긴 몸통은 한쪽이 압도적으로 우세했음을, 짧은 몸통은 양쪽이 균형을 이루었음을 의미합니다.
+2. **몸통 크기는 힘의 크기를** 나타냅니다. 긴 몸통은 한쪽이 압도적으로 우세했음을, 짧은 몸통은 양쪽이 균형을 이루었음을 의미합니다.
 
-3.**꼬리는 거부(Rejection)의 증거입**니다. 긴 위 꼬리는 높은 가격에서의 매도 압력을, 긴 아래 꼬리는 낮은 가격에서의 매수 지지를 보여줍니다.
+3. **꼬리는 거부(Rejection)의 증거**입니다. 긴 위 꼬리는 높은 가격에서의 매도 압력을, 긴 아래 꼬리는 낮은 가격에서의 매수 지지를 보여줍니다.
 
-4.**단일 캔들은 맥락 속에서 해석해**야 합니다. 앞뒤 캔들의 흐름, 주요 가격대(지지/저항), 거래량을 함께 고려해야 신뢰도 있는 해석이 가능합니다.
+4. **단일 캔들은 맥락 속에서 해석**해야 합니다. 앞뒤 캔들의 흐름, 주요 가격대(지지/저항), 거래량을 함께 고려해야 신뢰도 있는 해석이 가능합니다.
 
 ---
 
 ## 참고 자료
 
 - [Candlestick Chart - Investopedia](https://www.investopedia.com/terms/c/candlestick.asp)
-- [Introduction to Candlesticks - StockCharts ChartSchool](https://school.stockcharts.com/doku.php?id=chart_analysis:introduction_to_candlesticks)
+- [Introduction to Candlesticks - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks)
 - [Japanese Candlesticks - BabyPips](https://www.babypips.com/learn/forex/japanese-candlesticks)

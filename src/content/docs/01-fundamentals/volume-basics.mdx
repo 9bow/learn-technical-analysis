@@ -13,8 +13,8 @@ references:
   - title: "Volume Definition - Investopedia"
     url: "https://www.investopedia.com/terms/v/volume.asp"
     accessed: "2026-03-21"
-  - title: "Volume - StockCharts ChartSchool"
-    url: "https://school.stockcharts.com/doku.php?id=chart_analysis:volume:introduction_to_volume"
+  - title: "On Balance Volume - StockCharts ChartSchool"
+    url: "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/on-balance-volume-obv"
     accessed: "2026-03-21"
   - title: "Volume in Trading - BabyPips"
     url: "https://www.babypips.com/learn/forex/market-size-and-liquidity"
@@ -25,7 +25,7 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 
 ## 거래량이란?
 
-거래량(Volume)은 특정 기간 동안 거래된자**산의 총 수량입**니다. 주식시장에서는 거래된 주식 수, 선물시장에서는 계약 수, 가상자산시장에서는 코인/토큰 수를 의미합니다.
+거래량(Volume)은 특정 기간 동안 거래된 **자산의 총 수량**입니다. 주식시장에서는 거래된 주식 수, 선물시장에서는 계약 수, 가상자산시장에서는 코인/토큰 수를 의미합니다.
 
 거래량은 가격 다음으로 중요한 데이터입니다. 가격이 "무엇이 일어나고 있는가"를 알려준다면, 거래량은 "그것이 얼마나 중요한가"를 알려줍니다
 ([Investopedia](https://www.investopedia.com/terms/v/volume.asp)).
@@ -43,12 +43,11 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 
 ### 핵심 원칙
 
-1.**거래량은 추세를 확인한다**: 건강한 상승 추세에서는 가격 상승 시 거래량이 증가하고, 조정(하락) 시 거래량이 감소합니다
-([StockCharts](https://school.stockcharts.com/doku.php?id=chart_analysis:volume:introduction_to_volume)).
+1. **거래량은 추세를 확인한다**: 건강한 상승 추세에서는 가격 상승 시 거래량이 증가하고, 조정(하락) 시 거래량이 감소합니다
 
-2.**거래량은 가격에 선행할 수 있다**: 가격이 아직 움직이지 않았지만 거래량이 급변하면, 곧 가격 변동이 뒤따를 수 있습니다.
+2. **거래량은 가격에 선행할 수 있다**: 가격이 아직 움직이지 않았지만 거래량이 급변하면, 곧 가격 변동이 뒤따를 수 있습니다.
 
-3.**돌파의 유효성은 거래량이 결정한다**: 지지/저항선을 돌파할 때 높은 거래량이 동반되면 진짜 돌파(Breakout)일 확률이 높습니다. 거래량 없는 돌파는 거짓 돌파(False Breakout)일 가능성이 높습니다.
+3. **돌파의 유효성은 거래량이 결정한다**: 지지/저항선을 돌파할 때 높은 거래량이 동반되면 진짜 돌파(Breakout)일 확률이 높습니다. 거래량 없는 돌파는 거짓 돌파(False Breakout)일 가능성이 높습니다.
 
 ## 거래량 패턴
 
@@ -78,13 +77,13 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 
 ### 시장별 차이
 
-- **주식시장**: 거래량 데이터가 정확하고 신뢰할 수 있음
+- **주식시장**: 거래소가 공식 집계하지만, 여러 시장에 나뉘어 체결되면 한 거래소의 거래량은 일부일 뿐임. 국내도 2025년 3월부터 한국거래소와 넥스트레이드로 거래가 나뉘므로 통합 거래량인지 확인 ([한국 주식시장 거래 제도](/learn-technical-analysis/01-fundamentals/korean-market-rules/) 참고)
 - **외환시장**: 분산 시장이므로 정확한 총거래량 파악이 어려움 (틱 볼륨 사용)
 - **가상자산시장**: 거래소별 거래량이 다르며, 워시트레이딩(Wash Trading)으로 인해 왜곡 가능
 
 ### 상대적 거래량
 
-절대적인 거래량 수치보다상**대적 비교가** 중요합니다:
+절대적인 거래량 수치보다 **상대적 비교가** 중요합니다:
 
 - 해당 자산의 평균 거래량 대비 현재 거래량
 - 같은 시간대(예: 개장 직후, 장 마감 전)의 평균과 비교
@@ -95,13 +94,13 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 ### 돌파 확인
 
 저항선 $55,000을 돌파할 때:
-- 거래량이 20일 평균의 2배 이상 →유**효한 돌파**, 추가 상승 기대
-- 거래량이 평균 수준 또는 이하 →의**심스러운 돌파**, 되돌림 가능성
+- 거래량이 20일 평균의 2배 이상 →**유효한 돌파**, 추가 상승 기대
+- 거래량이 평균 수준 또는 이하 →**의심스러운 돌파**, 되돌림 가능성
 
 ### 다이버전스 (Divergence)
 
-- 가격은 신고가를 갱신하는데 거래량은 이전 고점보다 감소 →약**세 다이버전스**, 추세 약화 경고
-- 가격은 신저가를 갱신하는데 거래량은 이전 저점보다 감소 →강**세 다이버전스**, 반등 가능성
+- 가격은 신고가를 갱신하는데 거래량은 이전 고점보다 감소 →**약세 다이버전스**, 추세 약화 경고
+- 가격은 신저가를 갱신하는데 거래량은 이전 저점보다 감소 →**강세 다이버전스**, 반등 가능성
 
 ## 직접 확인해보기
 
@@ -132,11 +131,11 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 **예시 2 — 돌파 신뢰도 판별**
 비트코인이 저항선 50,000달러를 돌파하는 시나리오입니다. 20일 평균 거래량이 30억 달러라고 가정합니다.
 
-- 돌파 당일 거래량 70억 달러 (평균의 2.3배) →유**효한 돌파**, 추가 상승 기대
-- 돌파 당일 거래량 25억 달러 (평균의 0.8배) →의**심스러운 돌파**, 되돌림 후 재확인 필요
+- 돌파 당일 거래량 70억 달러 (평균의 2.3배) →**유효한 돌파**, 추가 상승 기대
+- 돌파 당일 거래량 25억 달러 (평균의 0.8배) →**의심스러운 돌파**, 되돌림 후 재확인 필요
 
 :::tip[실용적 기준]
-돌파 거래량이 20일 평균의 1.5배 미만이면 거짓 돌파를 의심하세요. 2배 이상이면 신뢰도가 높습니다.
+1.5배, 2배는 널리 쓰는 출발점일 뿐 통계로 확정된 경계가 아닙니다. 종목마다 과거 돌파를 모아 거래량 배수별 실패율을 비교하고 기준을 정하세요.
 :::
 
 **예시 3 — 셀링 클라이맥스 인식**
@@ -146,11 +145,11 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 - 당일 거래량: 20일 평균의 5배 (극단적 급증)
 - 장중 저가 대비 종가 회복: 저점 대비 +4% 반등 마감
 
-이는 셀링 클라이맥스의 전형적 신호입니다. 공황 매도로 거래량이 폭증한 뒤 장 마감 전 회복 → 매도세 소진, 단기 바닥 가능성이 높습니다.
+이는 셀링 클라이맥스의 전형적 신호입니다. 공황 매도로 거래량이 폭증한 뒤 장 마감 전 회복 → 매도세가 소진됐다고 해석할 여지가 있습니다. 다만 바닥 여부는 이후 저점이 지켜지는지 확인한 뒤에야 알 수 있습니다.
 
 ### 거래량 다이버전스 수치 예시
 
-**약세 다이버전스 (Bearish Volume Divergence**)
+**약세 다이버전스 (Bearish Volume Divergence)**
 | 고점 | 가격 | 거래량 |
 |------|------|--------|
 | 1차 고점 | 100,000원 | 500만 주 |
@@ -158,7 +157,7 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 
 가격은 신고가를 경신했지만 거래량이 44% 감소했습니다. 매수 참여자가 줄고 있음을 의미하며, 상승 추세가 약화되고 있다는 경고입니다.
 
-**강세 다이버전스 (Bullish Volume Divergence**)
+**강세 다이버전스 (Bullish Volume Divergence)**
 | 저점 | 가격 | 거래량 |
 |------|------|--------|
 | 1차 저점 | 50,000원 | 400만 주 |
@@ -180,11 +179,11 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 
 ### 실수 2: 거래량 급증을 무조건 매수 신호로 해석한다
 
-거래량 급증은 방향성이 없습니다. 매수세 급증일 수도, 공황 매도 급증일 수도 있습니다. 거래량 급증 자체보다가**격이 어느 방향으로 움직였는지를** 함께 봐야 합니다. 하락하면서 거래량이 급증하면 매도 신호이고, 상승하면서 급증하면 매수 신호입니다.
+거래량 급증은 방향성이 없습니다. 매수세 급증일 수도, 공황 매도 급증일 수도 있습니다. 거래량 급증 자체보다 **가격이 어느 방향으로 움직였는지를** 함께 봐야 합니다. 하락하면서 거래량이 급증하면 매도 신호이고, 상승하면서 급증하면 매수 신호입니다.
 
 ### 실수 3: 외환시장(FX)에서 주식시장과 같은 방식으로 거래량을 사용한다
 
-외환시장은 중앙화된 거래소가 없어 전체 거래량 집계가 불가능합니다. FX에서 제공되는 "거래량"은 실제로틱** 볼륨(Tick Volume**), 즉 가격 변동 횟수입니다. 실제 거래 금액이 아니므로 주식시장과 동일한 기준을 적용하면 오류가 발생합니다.
+외환시장은 중앙화된 거래소가 없어 전체 거래량 집계가 불가능합니다. FX에서 제공되는 "거래량"은 실제로 **틱 볼륨(Tick Volume)**, 즉 가격 변동 횟수입니다. 실제 거래 금액이 아니므로 주식시장과 동일한 기준을 적용하면 오류가 발생합니다.
 
 ### 실수 4: 거래량 없는 돌파를 신뢰한다
 
@@ -248,5 +247,5 @@ import ChartPlayground from '../../../components/charts/ChartPlayground';
 ## 참고 자료
 
 - [Volume Definition - Investopedia](https://www.investopedia.com/terms/v/volume.asp)
-- [Introduction to Volume - StockCharts ChartSchool](https://school.stockcharts.com/doku.php?id=chart_analysis:volume:introduction_to_volume)
+- [On Balance Volume - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/on-balance-volume-obv)
 - [Market Size and Liquidity - BabyPips](https://www.babypips.com/learn/forex/market-size-and-liquidity)

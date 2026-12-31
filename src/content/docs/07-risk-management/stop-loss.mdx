@@ -21,7 +21,7 @@ references:
     url: "https://www.investopedia.com/terms/a/atr.asp"
     accessed: "2026-03-21"
   - title: "Trailing Stop - StockCharts ChartSchool"
-    url: "https://school.stockcharts.com/doku.php?id=trading_strategies:trailing_stops"
+    url: "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/atr-trailing-stops"
     accessed: "2026-03-21"
 ---
 
@@ -49,7 +49,7 @@ import BeforeAfter from '../../../components/charts/BeforeAfter';
 
 ### 개념
 
-진입가에서고**정된 비율 또는 금액으**로 손절을 설정합니다. 가장 단순한 방법입니다.
+진입가에서 **고정된 비율 또는 금액**으로 손절을 설정합니다. 가장 단순한 방법입니다.
 
 ```
 고정 비율 손절 예시:
@@ -89,9 +89,9 @@ $$\text{손절가 (매도)} = \text{진입가} + (ATR \times \text{배수})$$
 
 ```
 매수 포지션:
-  보수적: 진입가 - ATR × 1.5
-  일반:   진입가 - ATR × 2.0
-  공격적: 진입가 - ATR × 3.0
+  좁게: 진입가 - ATR × 1.5
+  보통:   진입가 - ATR × 2.0
+  넓게: 진입가 - ATR × 3.0
 ```
 
 ### 예시
@@ -105,7 +105,7 @@ BTC 일봉 ATR = 2,000,000원 (14일 평균)
 트레이드 리스크: 4,000,000원 (8%)
 ```
 
-ATR 배수는 전략과 시간 프레임에 따라 조정합니다. 짧은 시간 프레임(1시간봉)에서는 낮은 배수(1.0~1.5), 긴 시간 프레임(주봉)에서는 높은 배수(2.0~3.0)를 사용합니다.
+ATR 배수는 전략과 시간 프레임에 따라 조정합니다. 짧은 시간 프레임(1시간봉)에서는 낮은 배수(1.0\~1.5), 긴 시간 프레임(주봉)에서는 높은 배수(2.0\~3.0)를 사용합니다.
 
 ---
 
@@ -113,7 +113,7 @@ ATR 배수는 전략과 시간 프레임에 따라 조정합니다. 짧은 시�
 
 ### 개념
 
-기술적지**지·저항 구조를** 기반으로 손절을 설정합니다. 시장 구조가 무효화되는 지점에 손절을 둡니다 [StockCharts, 2026].
+기술적 **지지·저항 구조를** 기반으로 손절을 설정합니다. 시장 구조가 무효화되는 지점에 손절을 둡니다 [StockCharts, 2026].
 
 ```
 매수 포지션의 구조적 손절:
@@ -143,7 +143,7 @@ ATR 배수는 전략과 시간 프레임에 따라 조정합니다. 짧은 시�
 |------|------|
 | 시장 구조에 논리적으로 부합 | 손절 범위가 커질 수 있음 |
 | 가짜 이탈에 덜 민감 | 포지션 크기 계산이 복잡 |
-| 높은 승률 경향 | 손익비가 낮아질 수 있음 |
+| 손절에 닿는 빈도가 낮은 경향 | 손익비가 낮아질 수 있음 |
 
 ---
 
@@ -219,7 +219,7 @@ N = 22봉, ATR = 2,000, 배수 = 3.0
 
 ### 지지 구조 기반 손절 배치
 
-손절은 단순히 "몇 퍼센트"가 아니라시**장 구조가 무효화되는 지점 바로 아래(매수) 또는 위(매도**)에 배치해야 합니다.
+손절은 단순히 "몇 퍼센트"가 아니라 **시장 구조가 무효화되는 지점 바로 아래(매수) 또는 위**(매도)에 배치해야 합니다.
 
 ```
 [매수 진입 시 손절 배치 예시]
@@ -241,9 +241,9 @@ ATR(14일): 1,500,000원
 
 ### ATR 기반 손절 — 시간 프레임별 배수 기준
 
-| 시간 프레임 | 권장 ATR 배수 | 이유 |
+| 시간 프레임 | 출발점으로 쓰는 배수 (예시) | 이유 |
 |------------|-------------|------|
-| 5분봉 | 1.0 ~ 1.5 | 노이즈가 적음, 빠른 손절 |
+| 5분봉 | 1.0 ~ 1.5 | 보유 시간이 짧아 빠르게 손절 (노이즈와 비용 비중은 큼) |
 | 1시간봉 | 1.5 ~ 2.0 | 일반적인 스캘핑/데이트레이딩 |
 | 4시간봉 | 2.0 ~ 2.5 | 스윙 트레이딩 기준 |
 | 일봉 | 2.0 ~ 3.0 | 구조적 움직임 반영 |
@@ -278,9 +278,10 @@ ATR(14일): 1,500,000원
 → 나머지 포지션 손절을 진입가(50,000원)로 이동 (본전 손절)
 
 2차 목표(RR 1:2): 55,000원 도달 시
-→ 손절을 51,500원 (최근 고점 - ATR × 1.5)으로 상향
+→ 손절을 53,100원 (최근 고점 55,000 - ATR 1,250 × 1.5, 호가 단위로 내림)으로 상향
 
-결과: 최악의 경우에도 나머지 포지션은 손실 없음
+결과: 손절 가격에 체결되면 나머지 포지션은 이익으로 마감
+     (갭 하락이면 더 낮은 가격에 체결될 수 있음)
 ```
 
 :::note
@@ -337,6 +338,6 @@ ATR(14일): 1,500,000원
 
 - [Stop-Loss Order - Investopedia](https://www.investopedia.com/terms/s/stop-lossorder.asp)
 - [Average True Range (ATR) - Investopedia](https://www.investopedia.com/terms/a/atr.asp)
-- [Trailing Stop - StockCharts ChartSchool](https://school.stockcharts.com/doku.php?id=trading_strategies:trailing_stops)
+- [Trailing Stop - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/atr-trailing-stops)
 
 - [FINRA - Stop Orders: Factors to Consider During Volatile Markets](https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets)

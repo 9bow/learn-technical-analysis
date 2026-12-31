@@ -15,7 +15,7 @@ references:
     url: "https://www.investopedia.com/trading/candlestick-charting-what-is-it/"
     accessed: "2026-03-21"
   - title: "Chart School: Candlestick Patterns - StockCharts"
-    url: "https://school.stockcharts.com/doku.php?id=chart_analysis:candlestick_pattern_dictionary"
+    url: "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-pattern-dictionary"
     accessed: "2026-03-21"
   - title: "Japanese Candlesticks - BabyPips"
     url: "https://www.babypips.com/learn/forex/japanese-candlesticks"
@@ -26,12 +26,17 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 ## 단일 캔들 패턴 개요
 
-단일 캔들 패턴은 하나의 캔들스틱만으로 시장 심리를 읽어내는 기법입니다. 18세기 일본의 쌀 선물 거래자 혼마 무네히사(本間宗久)가 고안한 이 방법은 단 하나의 봉에서 매수·매도 세력의 균형을 파악할 수 있다는 점에서 강력합니다.
+단일 캔들 패턴은 하나의 캔들스틱만으로 시장 심리를 읽어내는 기법입니다. 일본의 쌀 거래에서 발전한 표기법으로, 18세기 상인 혼마 무네히사(本間宗久)와 연결해 설명하는 경우가 많지만 그가 직접 고안했다는 기록은 분명하지 않습니다. 하나의 봉에서 매수·매도 세력의 균형을 빠르게 읽을 수 있습니다.
 
-**단일 캔들 패턴 해석의 핵심 원칙:**- 캔들의 위치(추세 중 어디에 있는가)가 형태만큼 중요합니다
+**단일 캔들 패턴 해석의 핵심 원칙:**
+- 캔들의 위치(추세 중 어디에 있는가)가 형태만큼 중요합니다
 - 대부분의 단일 캔들은 다음 캔들의 확인(confirmation)이 필요합니다
 - 거래량이 높을수록 패턴의 신뢰도가 올라갑니다
-- 지지선·저항선과 겹칠 때 신호 강도가 배가됩니다
+- 지지선·저항선과 겹칠 때 신호에 더 주목합니다
+
+:::caution[신뢰도 표현을 읽는 법]
+이 섹션의 "높음·중간·낮음"은 교재에서 흔히 쓰는 상대적 구분이며, 측정된 적중률이 아닙니다. 미국 대형주를 분석한 [Marshall, Young & Rose(2007)](https://econpapers.repec.org/RePEc:ris:jofitr:0834)는 캔들 신호만으로 매매하는 전략이 대체로 수익을 내지 못했다고 보고했습니다. 자신이 거래하는 시장에서 비용을 넣고 검증하는 방법은 [기술적 분석의 증거와 한계](/learn-technical-analysis/06-advanced/evidence-and-limits/)를 참고하세요.
+:::
 
 <CandlestickDemo client:visible dataset="uptrend-stock" title="단일 캔들 패턴 관찰" />
 
@@ -66,7 +71,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 - 시가와 종가가 당일 고가에 형성됩니다
 - 장 중 크게 하락했으나 매수세가 강하게 반등시킨 형태입니다
-- **하락 추세 **에 나타나면 강한 상승 반전 신호입니다
+- **하락 추세 끝**에 나타나면 상승 반전 후보입니다
 
 #### 1-3. 비석 도지 (Gravestone Doji)
 
@@ -79,7 +84,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 - 시가와 종가가 당일 저가에 형성됩니다
 - 장 중 크게 상승했으나 매도세가 강하게 눌러버린 형태입니다
-- **상승 추세 **에 나타나면 강한 하락 반전 신호입니다
+- **상승 추세 끝**에 나타나면 하락 반전 후보입니다
 
 #### 1-4. 장다리 도지 (Long-Legged Doji)
 
@@ -123,11 +128,13 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 **출현 위치:** 하락 추세의 끝
 
-**시장 심리:**- 장 중 매도세가 강하게 하락을 밀어붙였습니다
+**시장 심리:**
+- 장 중 매도세가 강하게 하락을 밀어붙였습니다
 - 그러나 강한 매수세가 가격을 몸통 수준까지 끌어올렸습니다
 - 매도세의 한계와 매수세의 등장을 동시에 보여줍니다
 
-**신뢰도를 높이는 조건:**- 양봉 해머가 음봉 해머보다 신뢰도가 높습니다
+**신뢰도를 높이는 조건:**
+- 양봉 해머가 음봉 해머보다 신뢰도가 높습니다
 - 다음 캔들이 양봉으로 마감하면 패턴 확인입니다
 - 주요 지지선 근처에서 출현할 때 강도가 높습니다
 
@@ -142,7 +149,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 **출현 위치:** 상승 추세의 끝 (교수형을 연상시키는 이름)
 
-**시장 심리:**- 상승 추세 중 장 중에 강한 매도세가 등장했습니다
+**시장 심리:**
+- 상승 추세 중 장 중에 강한 매도세가 등장했습니다
 - 결국 가격을 끌어올렸지만, 매도 압력이 커지고 있음을 경고합니다
 - 매수세 소진의 조기 신호입니다
 
@@ -170,7 +178,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 **출현 위치:** 하락 추세의 끝
 
-**시장 심리:**- 매수세가 장 중에 가격을 크게 올렸습니다
+**시장 심리:**
+- 매수세가 장 중에 가격을 크게 올렸습니다
 - 그러나 매도세에 밀려 시가 근처로 되돌아왔습니다
 - 매수세가 등장하기 시작했다는 점에서 의미가 있으나, 해머보다 신뢰도가 낮습니다
 - **반드시 다음 양봉 캔들로 확인이 필요합니다**
@@ -185,7 +194,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 
 **출현 위치:** 상승 추세의 끝
 
-**시장 심리:**- 장 중 강하게 상승했지만 매도세에 완전히 눌렸습니다
+**시장 심리:**
+- 장 중 강하게 상승했지만 매도세에 완전히 눌렸습니다
 - 매수세 소진과 매도세 등장을 명확히 보여주는 강한 하락 신호입니다
 - 음봉 슈팅스타가 양봉보다 신뢰도가 높습니다
 
@@ -264,7 +274,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
       |        ← 아래 그림자
 ```
 
-**시장 심리:**- 매수세와 매도세가 격렬하게 싸웠지만 결정적인 승자가 없었습니다
+**시장 심리:**
+- 매수세와 매도세가 격렬하게 싸웠지만 결정적인 승자가 없었습니다
 - 추세의 소진 가능성을 시사하지만 방향성은 불확실합니다
 - 도지보다 약한 신호이며 반드시 확인 캔들이 필요합니다
 
@@ -309,15 +320,16 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
   진입가:   75,200원 (확인 캔들 종가)
   손절가:   70,000원 (해머 저가 70,200원 아래 ATR 버퍼)
   1차 목표: 80,000원 (직전 저항선)
-  2차 목표: 84,000원 (하락 전 고점)
+  2차 목표: 84,000원 (하락 과정에서 생긴 다음 저항)
 
 계산:
   리스크:       75,200 - 70,000 = 5,200원
   1차 리워드:   80,000 - 75,200 = 4,800원 → RR ≈ 0.92 (진입 재검토)
   2차 리워드:   84,000 - 75,200 = 8,800원 → RR ≈ 1.69 (허용 가능)
 
-결론: 2차 목표 기준 RR 1.69이므로 진입 가능. 단, 1차 목표에서
-      50% 청산 후 나머지를 2차 목표까지 유지하는 분할 청산 적용.
+결론: 1차 목표에서 50%, 2차 목표에서 50%를 청산하면 두 목표에 모두
+      도달해도 평균 RR은 (0.92 + 1.69) / 2 ≈ 1.31입니다. 비용을 빼기 전
+      손익분기 승률이 약 43%이므로, 그만한 승률의 근거가 없으면 보류합니다.
 ```
 
 ---
@@ -367,7 +379,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 상승 추세 한가운데에서 해머 발견 → 즉시 롱 진입
 
 현실: 해머는 하락 추세의 끝에서만 유효한 상승 반전 신호
-     상승 추세 중의 해머는 아무런 의미가 없음
+     상승 추세의 고점에서는 같은 모양을 행잉맨으로 읽음
 ```
 
 ### 실수 2: 확인 캔들 없이 즉시 진입
@@ -382,7 +394,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 → 양봉으로 진행 중임을 확인한 후 진입
 → 손절: 도지 저가 하방 ATR × 0.25
 
-이유: 도지 단독 성공률 ≈ 51%, 확인 캔들 후 성공률 ≈ 64%
+이유: 도지 하나로는 방향을 알 수 없음. 확인을 기다리면 진입가가 불리해지므로
+     성공률뿐 아니라 손익비까지 함께 검증해야 함
 ```
 
 ### 실수 3: 거래량 없는 도지를 신뢰
@@ -456,13 +469,13 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo'
 - **도지는** 매수·매도 세력의 균형을 나타내며, 잠자리 도지(하락 끝, 상승 신호)와 비석 도지(상승 끝, 하락 신호)가 가장 신뢰도가 높습니다
 - **해머와 행잉맨은** 형태가 동일하나 위치(하락 끝 vs 상승 끝)로 의미가 결정되며, 아래 그림자가 길수록 강한 신호입니다
 - **슈팅스타와 역해머는** 위 그림자가 긴 패턴으로, 슈팅스타(상승 끝)가 역해머(하락 끝)보다 신뢰도가 높습니다
-- **마루보즈는** 그림자가 없는 강력한 추세 신호로, 단일 캔들 중 신뢰도가 가장 높습니다
-- 모든 단일 캔들 패턴은위**치, 거래량, 확인 캔들의** 세 가지 요소를 함께 분석할 때 신뢰도가 크게 향상됩니다
+- **마루보즈는** 그림자가 없는 강력한 추세 신호로, 하루의 방향성을 가장 뚜렷하게 보여줍니다
+- 모든 단일 캔들 패턴은 **위치, 거래량, 확인 캔들의** 세 가지 요소를 함께 분석해야 합니다
 
 ---
 
 ## 참고 자료
 
 - [Candlestick Patterns - Investopedia](https://www.investopedia.com/trading/candlestick-charting-what-is-it/)
-- [Candlestick Pattern Dictionary - StockCharts Chart School](https://school.stockcharts.com/doku.php?id=chart_analysis:candlestick_pattern_dictionary)
+- [Candlestick Pattern Dictionary - StockCharts Chart School](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlestick-pattern-dictionary)
 - [Japanese Candlesticks - BabyPips](https://www.babypips.com/learn/forex/japanese-candlesticks)

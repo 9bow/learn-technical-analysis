@@ -14,7 +14,7 @@ references:
     url: "https://www.investopedia.com/terms/m/macd.asp"
     accessed: "2026-03-21"
   - title: "MACD - StockCharts"
-    url: "https://school.stockcharts.com/doku.php?id=technical_indicators:moving_average_convergence_divergence_macd"
+    url: "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator"
     accessed: "2026-03-21"
   - title: "MACD - BabyPips"
     url: "https://www.babypips.com/learn/forex/macd"
@@ -25,20 +25,20 @@ import BeforeAfter from '../../../components/charts/BeforeAfter';
 
 ## MACD란?
 
-MACD(Moving Average Convergence Divergence, 이동평균 수렴·확산)는 Gerald Appel이 1979년에 개발한추**세추종형 모멘텀 지표입**니다. 두 이동평균선의 관계를 통해 추세의 방향, 강도, 전환점을 파악합니다
+MACD(Moving Average Convergence Divergence, 이동평균 수렴·확산)는 Gerald Appel이 1970년대 후반에 개발한 **추세추종형 모멘텀 지표**입니다. 두 이동평균선의 관계를 통해 추세의 방향, 강도, 전환점을 파악합니다
 ([Investopedia](https://www.investopedia.com/terms/m/macd.asp)).
 
 ## 구성 요소
 
 MACD는 3가지 요소로 구성됩니다
-([StockCharts](https://school.stockcharts.com/doku.php?id=technical_indicators:moving_average_convergence_divergence_macd)):
+([StockCharts](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator)):
 
 ### 1. MACD선 (MACD Line)
 
 $$MACD = EMA(12) - EMA(26)$$
 
 - 12일 EMA에서 26일 EMA를 뺀 값
-- 두 이동평균의차**이(Gap**)를 수치화
+- 두 이동평균의 **차이**(Gap)를 수치화
 - 양수: 단기 MA가 장기 MA 위 → 강세
 - 음수: 단기 MA가 장기 MA 아래 → 약세
 
@@ -54,7 +54,7 @@ $$Signal = EMA(MACD,\ 9)$$
 
 $$Histogram = MACD - Signal$$
 
-- MACD선과 시그널선의 차이를 막대그래프로 표시
+- MACD선과 시그널선의 차이를 막대그래프로 표시 (Thomas Aspray가 1986년에 추가)
 - 양수: MACD선이 시그널선 위 (강세 모멘텀)
 - 음수: MACD선이 시그널선 아래 (약세 모멘텀)
 - 막대의 크기 변화가 모멘텀의 가속/감속을 보여줌
@@ -67,7 +67,7 @@ $$Histogram = MACD - Signal$$
 | 느린 EMA | 26 | 장기 추세 (약 1개월) |
 | 시그널 EMA | 9 | 매매 신호 라인 (약 1.5주) |
 
-이 값은 Gerald Appel의 원래 설정이며, 대부분의 플랫폼에서 기본값으로 사용됩니다. 단기 매매자는 (5, 13, 1), 장기 투자자는 (24, 52, 18) 등으로 조정하기도 합니다.
+이 값은 Gerald Appel의 원래 설정이며, 대부분의 플랫폼에서 기본값으로 사용됩니다. 더 민감한 설정으로는 (5, 35, 5)가 자주 소개됩니다([StockCharts](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator)).
 
 ## 매매 신호
 
@@ -76,8 +76,8 @@ $$Histogram = MACD - Signal$$
 가장 기본적인 MACD 매매 신호입니다
 ([BabyPips](https://www.babypips.com/learn/forex/macd)):
 
-- **강세 교차**: MACD선이 시그널선을위**로 교차**→ 매수 신호
-- **약세 교차**: MACD선이 시그널선을아**래로 교차**→ 매도 신호
+- **강세 교차**: MACD선이 시그널선을 **위로 교차**→ 매수 신호
+- **약세 교차**: MACD선이 시그널선을 **아래로 교차**→ 매도 신호
 
 히스토그램으로 보면:
 - 음수 → 양수 전환: 강세 교차
@@ -98,23 +98,23 @@ $$Histogram = MACD - Signal$$
 
 ## MACD 다이버전스
 
-다이버전스(Divergence)는 가격과 MACD**반대 방향으**로 움직이는 현상으로, 추세 전환의 조기 경고입니다:
+다이버전스(Divergence)는 가격과 MACD가 **반대 방향**으로 움직이는 현상으로, 추세 전환의 조기 경고입니다:
 
 ### 강세 다이버전스 (Bullish Divergence)
 
 - **가격**: 저점을 낮춤 (Lower Low)
-- **MAC**D: 저점을 높임 (Higher Low)
+- **MACD**: 저점을 높임 (Higher Low)
 - **의미**: 하락 모멘텀 약화 → 상승 반전 가능
 
 ### 약세 다이버전스 (Bearish Divergence)
 
 - **가격**: 고점을 높임 (Higher High)
-- **MAC**D: 고점을 낮춤 (Lower High)
+- **MACD**: 고점을 낮춤 (Lower High)
 - **의미**: 상승 모멘텀 약화 → 하락 반전 가능
 
 ### 다이버전스 주의사항
 
-- 다이버전스는경**고 신호이**지 즉각적인 매매 신호가 아님
+- 다이버전스는 **경고 신호**이지 즉각적인 매매 신호가 아님
 - 강한 추세에서는 다이버전스가 여러 번 나타나도 추세가 지속될 수 있음
 - 반드시 가격의 실제 반전 확인(추세선 돌파, 패턴 완성 등) 후 행동
 
@@ -133,10 +133,10 @@ $$Histogram = MACD - Signal$$
 
 ## 실전 활용 팁
 
-1.**MACD는 추세장에서 사용**: 횡보 구간에서는 다른 오실레이터(RSI, 스토캐스틱) 활용
-2.**상위 타임프레임 확인**: 주봉 MACD로 대추세 확인 후 일봉 MACD로 진입
-3.**다른 지표와 조합**: 지지/저항, 캔들스틱 패턴 등과 함께 사용
-4.**히스토그램 주목**: 히스토그램의 크기 변화가 교차보다 먼저 모멘텀 변화를 알려줌
+1. **MACD는 추세장에서 사용**: 횡보 구간에서는 다른 오실레이터(RSI, 스토캐스틱) 활용
+2. **상위 타임프레임 확인**: 주봉 MACD로 대추세 확인 후 일봉 MACD로 진입
+3. **다른 지표와 조합**: 지지/저항, 캔들스틱 패턴 등과 함께 사용
+4. **히스토그램 주목**: 히스토그램의 크기 변화가 교차보다 먼저 모멘텀 변화를 알려줌
 
 ## 직접 확인해보기
 
@@ -150,7 +150,7 @@ $$Histogram = MACD - Signal$$
 
 실제 숫자로 MACD를 단계별로 계산합니다. 설명을 단순하게 하기 위해 EMA 초기값은 SMA로 대체하고 짧은 기간 예시를 사용합니다.
 
-**예시 데이터 (10일 종가**)
+**예시 데이터 (10일 종가)**
 | 일차 | 종가 |
 |------|------|
 | 1 | 50,000 |
@@ -168,7 +168,7 @@ $$Histogram = MACD - Signal$$
 
 승수: $k = \frac{2}{3 + 1} = 0.5$
 
-초기값(1~3일 SMA): $\frac{50{,}000 + 51{,}500 + 50{,}800}{3} = 50{,}767$
+초기값(1~3일 SMA): $\frac{50{,}000 + 51{,}500 + 50{,}800}{3} \approx 50{,}767$
 
 | 일차 | 종가 | EMA(3) |
 |------|------|--------|
@@ -257,7 +257,7 @@ MACD 값이 누적되면 시그널선을 계산합니다. 시그널선은 MACD�
 
 ### 실수 3: MACD 기본값(12, 26, 9)을 무조건 변경
 
-"나만의 최적 설정"을 찾으려고 기간을 바꾸면 과거 데이터에 과적합될 위험이 있습니다. Gerald Appel이 설계한 기본값(12, 26, 9)은 수십 년간 검증된 값입니다. 특별한 이유 없이 변경하지 않는 것이 좋습니다.
+"나만의 최적 설정"을 찾으려고 기간을 바꾸면 과거 데이터에 과적합될 위험이 있습니다. 기본값(12, 26, 9)이 최적이라는 증거는 없지만, 널리 쓰이고 결과를 보고 고른 값이 아닙니다. 바꾸려면 사용하지 않은 기간의 데이터로 다시 검증하세요.
 
 ### 실수 4: 제로선 교차와 시그널선 교차를 동시에 기다림
 
@@ -265,7 +265,7 @@ MACD 값이 누적되면 시그널선을 계산합니다. 시그널선은 MACD�
 
 ### 실수 5: 히스토그램의 절대값에 집착
 
-히스토그램 값이 +500이라고 해서 +50일 때보다 반드시 더 강한 추세라고 볼 수 없습니다. 자산의 가격 수준에 따라 히스토그램의 절대값이 달라집니다. 히스토그램에서 중요한 것은절**대값의 크기가** 아니라방**향의 변화**(증가에서 감소로 전환)입니다.
+히스토그램 값이 +500이라고 해서 +50일 때보다 반드시 더 강한 추세라고 볼 수 없습니다. 자산의 가격 수준에 따라 히스토그램의 절대값이 달라집니다. 히스토그램에서 중요한 것은 **절대값의 크기가** 아니라 **방향의 변화**(증가에서 감소로 전환)입니다.
 
 ## 엣지 케이스: MACD 분석이 어려워지는 상황
 
@@ -273,8 +273,8 @@ MACD 값이 누적되면 시그널선을 계산합니다. 시그널선은 MACD�
 
 가격이 하루 ±10% 이상 급등락하면 MACD가 극단적인 값에 도달합니다:
 
-- **급등 **: MACD 히스토그램이 역사적 최대값에 도달. 이후 히스토그램이 줄어드는 것은 상승 모멘텀 약화이지 즉시 하락 신호가 아님
-- **급락 **: MACD가 극단적 음수값. 이 상태에서 시그널선 교차가 발생해도 V자 반등인지 데드캣 바운스인지 구분하기 어려움
+- **급등 후**: MACD 히스토그램이 역사적 최대값에 도달. 이후 히스토그램이 줄어드는 것은 상승 모멘텀 약화이지 즉시 하락 신호가 아님
+- **급락 후**: MACD가 극단적 음수값. 이 상태에서 시그널선 교차가 발생해도 V자 반등인지 데드캣 바운스인지 구분하기 어려움
 - **대응**: 극단적 MACD 값 이후에는 히스토그램의 방향 변화를 관찰하되, 반드시 가격 패턴과 거래량으로 추가 확인
 
 ### 가격 스케일 차이로 인한 MACD 비교 오류
@@ -295,11 +295,11 @@ MACD 값이 누적되면 시그널선을 계산합니다. 시그널선은 MACD�
 
 ### 파라미터 변경 시 주의
 
-단기 매매를 위해 MACD 파라미터를 (5, 13, 1)처럼 축소하면:
+단기 매매를 위해 MACD 파라미터를 줄이면:
 
 - 신호가 빨라지지만 거짓 신호도 비례하여 증가
 - 히스토그램이 너무 자주 방향을 바꿔 패턴 인식이 어려워짐
-- 시그널 기간을 1로 설정하면 사실상 시그널선이 없어져 교차 신호를 사용할 수 없음
+- (5, 13, 1)처럼 시그널 기간을 1로 두면 시그널선이 MACD선과 같아져 히스토그램이 항상 0이 되고 교차 신호가 사라짐
 
 :::note[관련 챕터]
 - MACD의 기반이 되는 이동평균선 개념은 → [이동평균선](/learn-technical-analysis/02-trend-analysis/moving-averages/)
@@ -320,5 +320,5 @@ MACD 값이 누적되면 시그널선을 계산합니다. 시그널선은 MACD�
 ## 참고 자료
 
 - [MACD - Investopedia](https://www.investopedia.com/terms/m/macd.asp)
-- [MACD - StockCharts](https://school.stockcharts.com/doku.php?id=technical_indicators:moving_average_convergence_divergence_macd)
+- [MACD - StockCharts](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator)
 - [MACD - BabyPips](https://www.babypips.com/learn/forex/macd)

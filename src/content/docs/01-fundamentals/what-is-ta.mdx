@@ -14,10 +14,7 @@ references:
     url: "https://www.investopedia.com/terms/t/technicalanalysis.asp"
     accessed: "2026-03-21"
   - title: "Introduction to Technical Analysis - StockCharts ChartSchool"
-    url: "https://school.stockcharts.com/doku.php?id=overview:technical_analysis"
-    accessed: "2026-03-21"
-  - title: "Technical Analysis - Corporate Finance Institute"
-    url: "https://corporatefinanceinstitute.com/resources/capital-markets/learn-technical-analysis/"
+    url: "https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis"
     accessed: "2026-03-21"
   - title: "FINRA - Risk"
     url: "https://www.finra.org/investors/investing/investing-basics/risk"
@@ -43,7 +40,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 기술적 분석은 다음 세 가지 가정에 기반합니다
 ([Investopedia](https://www.investopedia.com/terms/t/technicalanalysis.asp),
-[StockCharts](https://school.stockcharts.com/doku.php?id=overview:technical_analysis)):
+[StockCharts](https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis)):
 
 ### 1. 시장은 모든 것을 반영한다 (Market Discounts Everything)
 
@@ -74,12 +71,13 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ## 기술적 분석의 역사
 
-기술적 분석의 기원은 18세기 일본의 **혼마 무네히사**(本間宗久)에게까지 거슬러 올라갑니다. 그는 쌀 시장에서 캔들스틱 차트를 개발하여 가격 패턴을 분석했습니다.
+기술적 분석의 기원은 18세기 일본의 **혼마 무네히사**(本間宗久)에게까지 거슬러 올라갑니다. 그는 오사카 쌀 시장에서 가격 흐름과 거래자 심리를 분석한 인물로 전해집니다. 오늘날의 캔들스틱 차트를 그가 직접 만들었다는 이야기도 널리 퍼져 있지만, 캔들 표기법은 그보다 뒤인 메이지 시대에 자리 잡았다는 견해가 유력합니다.
 
-서양에서는 19세기 **찰스 다우(Charles Dow)** 가 다우 이론(Dow Theory)을 발표하면서 현대 기술적 분석의 토대를 마련했습니다. 다우 이론의 핵심 원칙은 오늘날에도 유효합니다:
+서양에서는 19세기 **찰스 다우(Charles Dow)** 가 월스트리트저널 사설에서 시장 평균과 추세에 관한 생각을 정리했습니다. 다우가 직접 "다우 이론"을 책으로 발표한 것은 아니며, 사후에 윌리엄 해밀턴(William P. Hamilton)과 로버트 레아(Robert Rhea)가 사설을 모아 이론으로 체계화했습니다. 핵심 원칙은 다음과 같습니다:
 
 - 시장은 3가지 추세(주추세, 중간추세, 단기추세)로 구성된다
 - 주추세는 3단계(축적, 대중 참여, 과열)를 거친다
+- 산업평균과 운송평균은 서로를 확인해야 한다 (한 지수만 신고가를 내면 신호를 보류)
 - 거래량은 추세를 확인한다
 - 추세는 명확한 반전 신호가 나타날 때까지 지속된다
 
@@ -87,7 +85,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 ### 장점
 - **범용성**: 주식, 외환, 가상자산, 원자재 등 모든 시장에 적용 가능
-- **객관성**: 수치와 차트에 기반한 분석으로 감정 개입을 줄임
+- **규칙화 가능성**: 조건을 수치로 적어 두면 감정 개입을 줄이고 사후 검증이 가능함
 - **타이밍**: 구체적인 진입/청산 시점을 제공
 - **위험 관리**: 손절 수준과 목표가 설정에 활용
 
@@ -103,7 +101,7 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 
 기술적 분석이 실제로 어떻게 사용되는지 구체적인 시나리오로 살펴보겠습니다.
 
-**시나리오: 삼성전자 매수 타이밍 결정**
+**시나리오: 삼성전자 매수 타이밍 결정 (가격은 모두 가상)**
 기본적 분석으로 삼성전자의 펀더멘털이 양호하다고 판단했습니다. 이제 기술적 분석으로 진입 시점을 결정합니다.
 
 | 단계 | 분석 내용 | 결론 |
@@ -111,9 +109,9 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 | 1. 월봉 추세 확인 | 지난 2년간 고점·저점이 점점 높아짐 | 장기 상승 추세 유효 |
 | 2. 일봉 지지 확인 | 75,000원에서 3회 반등 이력 | 강한 지지 구간 존재 |
 | 3. 거래량 확인 | 75,000원 접근 시 매수 거래량 증가 | 지지 구간 신뢰도 높음 |
-| 4. 진입 결정 | 76,000원에 매수, 손절 73,500원 | 리스크 대비 수익 = 1:3 목표 |
+| 4. 진입 결정 | 76,000원에 매수, 손절 73,500원 | 주당 위험 2,500원, 1:3이면 목표가 83,500원 |
 
-기본적 분석 없이 기술적 분석만 사용한다면 "무엇을 살지"를 결정하기 어렵습니다. 반대로 기술적 분석 없이 기본적 분석만 사용한다면 "언제 살지"를 결정하기 어렵습니다. 두 가지를 결합하는 것이 현실적으로 가장 효과적인 접근입니다.
+기본적 분석 없이 기술적 분석만 사용한다면 "무엇을 살지"를 결정하기 어렵습니다. 반대로 기술적 분석 없이 기본적 분석만 사용한다면 "언제 살지"를 결정하기 어렵습니다. 두 가지를 결합하면 서로 다른 질문에 답할 수 있습니다. 다만 결합한다고 초과수익이 보장되는 것은 아닙니다. 기술적 규칙의 성과를 조사한 학술 연구와 그 한계는 [기술적 분석의 증거와 한계](/learn-technical-analysis/06-advanced/evidence-and-limits/)에서 따로 다룹니다.
 
 **수치로 보는 '시장은 모든 것을 반영한다' 원칙**
 A 기업이 깜짝 실적 발표를 앞두고 있다고 가정합니다. 실적 발표 3일 전부터 가격이 움직이기 시작합니다:
@@ -180,5 +178,4 @@ A 기업이 깜짝 실적 발표를 앞두고 있다고 가정합니다. 실적 
 ## 참고 자료
 
 - [Technical Analysis Definition - Investopedia](https://www.investopedia.com/terms/t/technicalanalysis.asp)
-- [Introduction to Technical Analysis - StockCharts ChartSchool](https://school.stockcharts.com/doku.php?id=overview:technical_analysis)
-- [Technical Analysis - Corporate Finance Institute](https://corporatefinanceinstitute.com/resources/capital-markets/learn-technical-analysis/)
+- [Introduction to Technical Analysis - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis)

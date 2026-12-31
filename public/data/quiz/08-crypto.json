@@ -45,7 +45,7 @@
       "평균적으로 보유자들이 미실현 손실 상태"
     ],
     "answer": 3,
-    "explanation": "MVRV(Market Value to Realized Value)가 1 미만이면 시장 가치가 실현 가치보다 낮아 평균적으로 보유자들이 손실 상태임을 의미하며, 역사적으로 매수 기회로 해석됩니다."
+    "explanation": "MVRV(Market Value to Realized Value)가 1 미만이면 시장 가치가 실현 가치보다 낮아 평균적으로 보유자들이 손실 상태임을 의미합니다. 과거 약세장 후반에 나타난 적이 있지만 바닥 시점을 알려 주지는 않습니다."
   },
   {
     "id": "cr5",

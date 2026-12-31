@@ -15,7 +15,7 @@ references:
     url: "https://www.investopedia.com/terms/p/parabolicindicator.asp"
     accessed: "2026-03-21"
   - title: "Parabolic SAR - StockCharts ChartSchool"
-    url: "https://school.stockcharts.com/doku.php?id=technical_indicators:parabolic_sar"
+    url: "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/parabolic-sar"
     accessed: "2026-03-21"
   - title: "Parabolic SAR - BabyPips"
     url: "https://www.babypips.com/learn/forex/parabolic-sar"
@@ -26,12 +26,12 @@ import IndicatorOverlay from '../../../components/charts/IndicatorOverlay';
 
 ## 개요
 
-파라볼릭 SAR(Parabolic Stop and Reverse)은 J. Welles Wilder가 1978년 저서 "New Concepts in Technical Trading Systems"에서 소개한 추세추종 지표입니다. SAR**Stop and Reverse(정지 후 반전**)의 약자로, 추세가 전환되는 시점을 감지하고 동시에 손절 기준선으로 활용하도록 설계되었습니다
+파라볼릭 SAR(Parabolic Stop and Reverse)은 J. Welles Wilder가 1978년 저서 "New Concepts in Technical Trading Systems"에서 소개한 추세추종 지표입니다. SAR **Stop and Reverse**(정지 후 반전)의 약자로, 추세가 전환되는 시점을 감지하고 동시에 손절 기준선으로 활용하도록 설계되었습니다
 ([Investopedia](https://www.investopedia.com/terms/p/parabolicindicator.asp)).
 
-차트에서 파라볼릭 SAR은 가격 위나 아래에점**(dot**)으로 표시됩니다:
-- 점이 가격아**래**: 상승 추세 — 매수 포지션 유지
-- 점이 가격****: 하락 추세 — 매도 포지션 유지 또는 관망
+차트에서 파라볼릭 SAR은 가격 위나 아래에 **점**(dot)으로 표시됩니다:
+- 점이 가격 **아래**: 상승 추세 — 매수 포지션 유지
+- 점이 가격 **위**: 하락 추세 — 매도 포지션 유지 또는 관망
 
 이 단순한 규칙 덕분에 초보자도 직관적으로 사용할 수 있는 지표이지만, 계산 원리를 이해해야 한계도 파악할 수 있습니다.
 
@@ -42,16 +42,18 @@ import IndicatorOverlay from '../../../components/charts/IndicatorOverlay';
 ### 핵심 개념: AF와 EP
 
 파라볼릭 SAR 계산에는 두 가지 핵심 변수가 있습니다
-([StockCharts](https://school.stockcharts.com/doku.php?id=technical_indicators:parabolic_sar)):
+([StockCharts](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/parabolic-sar)):
 
-**AF (Acceleration Factor, 가속 계수**):
+**AF (Acceleration Factor, 가속 계수)**:
 - 초기값: 0.02 (기본 설정)
 - 새로운 EP가 갱신될 때마다 0.02씩 증가
 - 최대값: 0.20 (기본 설정)
 - 추세가 강해질수록 SAR이 가격에 더 빠르게 근접함
 
-**EP (Extreme Point, 극단점**):
-- 상승 추세에서: 현재까지의최**고가**- 하락 추세에서: 현재까지의최**저가**- 새로운 고가/저가가 갱신될 때마다 EP가 업데이트되고 AF가 증가
+**EP (Extreme Point, 극단점)**:
+- 상승 추세에서: 현재까지의 **최고가**
+- 하락 추세에서: 현재까지의 **최저가**
+- 새로운 고가/저가가 갱신될 때마다 EP가 업데이트되고 AF가 증가
 
 ### 계산 공식
 
@@ -74,11 +76,13 @@ $$\text{다음 SAR} = \text{현재 SAR} - AF \times (\text{현재 SAR} - EP)$$
 | 3일 | 51,500 | 51,500 (유지) | 0.04 | 48,178 + 0.04 × (51,500 - 48,178) | 48,311 |
 | 4일 | 53,000 | 53,000 (갱신) | 0.06 | 48,311 + 0.06 × (53,000 - 48,311) | 48,592 |
 
+원래 규칙에는 제한이 하나 더 있습니다. 상승 추세의 다음 SAR은 **당일과 전일의 저가보다 높을 수 없고**, 하락 추세의 다음 SAR은 당일과 전일의 고가보다 낮을 수 없습니다. 계산값이 이를 넘으면 그 저가(고가)로 맞춥니다. 위 표는 저가가 충분히 높아 이 제한이 걸리지 않았다고 가정합니다.
+
 새로운 고가를 갱신할수록 AF가 커져 SAR이 가격에 더 빠르게 가까워지는 것을 확인할 수 있습니다. 추세가 강할수록 SAR이 빠르게 상승하여 손절선이 타이트해집니다.
 
 ### 반전 조건
 
-가격이 SAR**반대 방향으로 돌파하**면 추세가 반전됩니다:
+가격이 SAR을 **반대 방향으로 돌파**하면 추세가 반전됩니다:
 - 상승 추세에서 가격이 SAR 아래로 떨어지면 → 하락 추세로 전환, SAR은 가격 위로 이동
 - 하락 추세에서 가격이 SAR 위로 올라가면 → 상승 추세로 전환, SAR은 가격 아래로 이동
 
@@ -94,7 +98,7 @@ $$\text{다음 SAR} = \text{현재 SAR} - AF \times (\text{현재 SAR} - EP)$$
 
 ### 기본 신호: 점의 위치
 
-**상승 추세 신호 (점이 가격 아래**):
+**상승 추세 신호 (점이 가격 아래)**:
 
 ```
 가격:   ↗ ↗ ↗ ↗
@@ -105,7 +109,7 @@ SAR:  • • • • •  (가격 아래에서 따라 올라옴)
 - SAR이 손절매 기준선 역할: 가격이 SAR까지 내려오면 청산
 - SAR이 상승하면서 수익을 보호(Trailing Stop)
 
-**하락 추세 신호 (점이 가격 위**):
+**하락 추세 신호 (점이 가격 위)**:
 
 ```
 SAR:  • • • • •  (가격 위에서 따라 내려옴)
@@ -131,7 +135,7 @@ SAR 반전이 발생할 때가 매매 진입·청산 신호입니다:
 
 ### Trailing Stop(추적 손절)으로 활용
 
-파라볼릭 SAR의 가장 유용한 기능 중 하나는자**동 Trailing Sto**p입니다:
+파라볼릭 SAR의 가장 유용한 기능 중 하나는 **자동 Trailing Stop**입니다:
 
 1. 상승 추세에서 SAR은 매일 위로 이동하며 손절선을 높여줍니다
 2. 가격이 계속 상승하는 한 손절선도 함께 올라가 수익을 보호합니다
@@ -141,15 +145,15 @@ SAR 반전이 발생할 때가 매매 진입·청산 신호입니다:
 - 1주차: SAR = 38,000원 (2,000원 손실 허용)
 - 2주차: SAR = 41,000원 (1,000원 수익 확정)
 - 3주차: SAR = 44,000원 (4,000원 수익 확정)
-- 4주차: 가격이 44,500원으로 하락 → SAR(44,000원) 돌파 → 청산
+- 4주차: 가격이 43,900원으로 하락 → SAR(44,000원) 하향 돌파 → 44,000원 부근에서 청산 (갭이나 슬리피지가 있으면 더 낮은 가격)
 
 ---
 
 ## 직접 확인해보기
 
-상승 추세 데이터에서 파라볼릭 SAR 점이 가격 아래에서 어떻게 이동하는지, 그리고 조정 구간에서 어떤 반응을 보이는지 관찰해보세요:
+상승 추세 데이터에서 SAR 점을 켜고, 점이 가격 아래에서 어떻게 따라 올라오는지와 조정 구간에서 언제 반전되는지 관찰해보세요:
 
-<IndicatorOverlay client:visible dataset="uptrend-stock" title="파라볼릭 SAR 실전 관찰" availableIndicators={['sma20', 'ema20']} />
+<IndicatorOverlay client:visible dataset="uptrend-stock" title="파라볼릭 SAR 실전 관찰" availableIndicators={['psar', 'sma20']} />
 
 ---
 
@@ -165,7 +169,7 @@ SAR 반전이 발생할 때가 매매 진입·청산 신호입니다:
 | 25~40 | 중간 | SAR 신호 + 다른 지표로 확인 |
 | 40 이상 | 높음 | SAR 신호에 적극 대응 |
 
-**실전 진입 조건 (ADX 필터 적용**):
+**실전 진입 조건 (ADX 필터 적용)**:
 1. ADX > 25 확인 → 추세장 여부 판단
 2. SAR이 가격 아래로 전환 → 상승 추세 시작 신호
 3. +DI > -DI 확인 → 상승 방향 추가 확인
@@ -199,7 +203,7 @@ SAR 반전이 발생할 때가 매매 진입·청산 신호입니다:
 
 ## 횡보장에서의 한계
 
-파라볼릭 SAR의 가장 큰 약점은추**세가 없는 횡보 구간에**서 극명하게 드러납니다
+파라볼릭 SAR의 가장 큰 약점은 **추세가 없는 횡보 구간**에서 극명하게 드러납니다
 ([BabyPips](https://www.babypips.com/learn/forex/parabolic-sar)).
 
 ### 채찍질(Whipsaw) 현상
@@ -211,18 +215,18 @@ SAR 반전이 발생할 때가 매매 진입·청산 신호입니다:
 SAR: • ↓ • ↑ • ↓ • ↑  (계속 반전)
 ```
 
-**실제 피해 사례**:
-- 10,000원에 매수 진입 (SAR 9,500원)
-- 가격이 9,800원으로 하락 → SAR 돌파 → 9,800원에 청산 (200원 손실)
+**가상 손실 예시**:
+- 10,000원에 매수 진입 (SAR 9,800원)
+- 가격이 9,800원으로 하락 → SAR 도달 → 9,800원에 청산 (200원 손실)
 - 가격이 다시 10,200원으로 반등 → SAR 전환 → 10,200원에 재진입
 - 이 과정이 반복되면 거래 비용이 누적되어 큰 손실 발생
 
 ### 횡보 구간 판단 방법
 
 파라볼릭 SAR을 사용하기 전에 반드시 확인해야 할 것:
-1.**ADX < 2**0: 추세가 없는 구간 → SAR 사용 보류
-2.**볼린저 밴드 수축**: 변동성이 낮아지는 구간 → SAR 신뢰도 하락
-3.**거래량 감소**: 방향성 없는 거래 → SAR 신호 신뢰 불가
+1. **ADX < 20**: 추세가 없는 구간 → SAR 사용 보류
+2. **볼린저 밴드 수축**: 변동성이 낮아지는 구간 → SAR 신뢰도 하락
+3. **거래량 감소**: 방향성 없는 거래 → SAR 신호 신뢰 불가
 
 :::caution
 파라볼릭 SAR은 추세가 명확한 시장에서만 사용하세요. 횡보 구간에서는 RSI, 스토캐스틱 같은 오실레이터가 더 적합합니다. ADX를 필터로 사용하여 추세장 여부를 먼저 확인하는 것이 필수입니다.
@@ -238,13 +242,13 @@ SAR 반전은 하나의 신호일 뿐입니다. 이것만으로 진입하면 횡
 
 ### 2. 기본 파라미터를 모든 상황에 적용하기
 
-AF 0.02/0.20은 Wilder가 일봉 주식 데이터를 기준으로 설정한 값입니다. 1분봉 단타 거래나 변동성이 매우 큰 암호화폐에는 다른 설정이 필요할 수 있습니다. 백테스트를 통해 각 자산과 타임프레임에 맞는 파라미터를 찾아야 합니다.
+AF 0.02/0.20은 Wilder가 1978년에 상품·선물 거래를 염두에 두고 제시한 값입니다. 1분봉 단타 거래나 변동성이 매우 큰 암호화폐에는 다른 설정이 필요할 수 있습니다. 조정하려면 최적화에 쓰지 않은 기간에서도 결과가 유지되는지 확인해야 합니다.
 
 ### 3. 모든 SAR 점이 같은 의미라고 생각하기
 
 SAR이 처음 반전된 직후의 점과 추세가 한참 진행된 후의 점은 다릅니다:
 - **초기 반전**: 신호는 맞을 수 있지만 SAR과 가격의 거리가 멀어 손절 폭이 큼
-- **추세 진행 **: SAR이 가격에 근접하여 손절 폭이 타이트하고, 추세 피로 가능성도 고려해야 함
+- **추세 진행 후**: SAR이 가격에 근접하여 손절 폭이 타이트하고, 추세 피로 가능성도 고려해야 함
 
 ### 4. 갭(Gap) 발생 시 무시하기
 
@@ -274,8 +278,8 @@ SAR이 처음 반전된 직후의 점과 추세가 한참 진행된 후의 점�
 
 장중에 큰 꼬리가 형성되어 SAR을 돌파했다가 종가가 원위치로 돌아오는 경우:
 
-- 일봉 SAR은 종가 기준으로 판단하지만, 일부 플랫폼은 장중 가격 기준으로 반전을 표시함
-- **대응**: SAR 반전은 반드시 종가 기준으로 확인. 장중 SAR 돌파는 신호로 취급하지 않음
+- Wilder의 원래 규칙은 가격이 장중에 SAR에 닿으면 그 가격에서 바로 정지·반전하는 방식임. 차트 도구도 보통 고가·저가를 기준으로 반전을 표시함
+- **대응**: 종가 확인으로 바꾸면 거짓 반전은 줄지만 원래 규칙과 다른 전략이 되고, 종가가 SAR보다 훨씬 불리할 수 있음. 어느 규칙을 쓰는지 정하고 백테스트도 같은 규칙으로 수행
 
 :::note[관련 챕터]
 - SAR과 함께 추세 강도를 확인하는 ADX는 → [ADX (평균 방향성 지수)](/learn-technical-analysis/02-trend-analysis/adx/)
@@ -288,20 +292,20 @@ SAR이 처음 반전된 직후의 점과 추세가 한참 진행된 후의 점�
 
 ## 핵심 요약
 
-1.**파라볼릭 SAR은 점의 위치로 추세를 판단합**니다. 점이 가격 아래면 상승 추세, 위면 하락 추세이며, 가격이 점을 돌파할 때 추세가 반전됩니다.
+1. **파라볼릭 SAR은 점의 위치로 추세를 판단**합니다. 점이 가격 아래면 상승 추세, 위면 하락 추세이며, 가격이 점을 돌파할 때 추세가 반전됩니다.
 
-2.**AF(가속 계수)가 SAR의 민감도를 결정합**니다. 새로운 고가(상승 시) 또는 저가(하락 시)가 갱신될 때마다 AF가 0.02씩 증가하여 최대 0.20까지 올라가고, SAR이 가격에 더 빠르게 근접합니다.
+2. **AF(가속 계수)가 SAR의 민감도를 결정**합니다. 새로운 고가(상승 시) 또는 저가(하락 시)가 갱신될 때마다 AF가 0.02씩 증가하여 최대 0.20까지 올라가고, SAR이 가격에 더 빠르게 근접합니다.
 
-3.**Trailing Stop으로서 SAR은 매우 유용합**니다. 추세가 지속되는 동안 자동으로 손절선을 조정하여 수익을 보호하고, 추세 반전 시 자동으로 청산 신호를 제공합니다.
+3. **Trailing Stop으로서 SAR은 매우 유용**합니다. 추세가 지속되는 동안 자동으로 손절선을 조정하여 수익을 보호하고, 추세 반전 시 자동으로 청산 신호를 제공합니다.
 
-4.**횡보 구간에서는 SAR을 사용하지 않는 것이 원칙입**니다. ADX 25 미만이거나 추세가 불분명한 구간에서는 SAR이 잦은 거짓 신호를 생성하여 손실이 누적됩니다. ADX와 함께 사용하면 이 한계를 보완할 수 있습니다.
+4. **횡보 구간에서는 SAR을 사용하지 않는 것이 원칙**입니다. ADX 25 미만이거나 추세가 불분명한 구간에서는 SAR이 잦은 거짓 신호를 생성하여 손실이 누적됩니다. ADX와 함께 사용하면 이 한계를 보완할 수 있습니다.
 
 ---
 
 ## 참고 자료
 
 - [Parabolic SAR - Investopedia](https://www.investopedia.com/terms/p/parabolicindicator.asp)
-- [Parabolic SAR - StockCharts ChartSchool](https://school.stockcharts.com/doku.php?id=technical_indicators:parabolic_sar)
+- [Parabolic SAR - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/parabolic-sar)
 - [Parabolic SAR - BabyPips](https://www.babypips.com/learn/forex/parabolic-sar)
 
 import Quiz from '../../../components/learning/Quiz';
