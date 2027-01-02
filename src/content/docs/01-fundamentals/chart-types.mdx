@@ -1,14 +1,15 @@
 ---
 title: 차트 종류
-description: 캔들스틱, 라인, 바, 포인트앤피겨 등 다양한 차트 유형의 특징과 활용법을 학습합니다.
+description: 캔들스틱, 라인, 바, 포인트앤피겨, 하이킨아시, 렌코 등 다양한 차트 유형의 특징과 활용법을 학습합니다.
 sidebar:
   order: 2
 learning_objectives:
   - "4가지 주요 차트 유형의 특징과 차이점을 설명할 수 있다"
   - "캔들스틱 차트의 구성 요소를 해석할 수 있다"
+  - "하이킨아시와 렌코의 값이 실제 체결 가격과 다른 이유를 설명할 수 있다"
   - "상황에 맞는 적절한 차트 유형을 선택할 수 있다"
 prerequisites: ["what-is-ta"]
-estimated_minutes: 45
+estimated_minutes: 50
 references:
   - title: "Reading Stock Charts - Investopedia"
     url: "https://www.investopedia.com/trading/candlestick-charting-what-is-it/"
@@ -19,6 +20,12 @@ references:
   - title: "Types of Charts - BabyPips"
     url: "https://www.babypips.com/learn/forex/types-of-charts"
     accessed: "2026-03-21"
+  - title: "Heikin-Ashi Candlesticks - StockCharts ChartSchool"
+    url: "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/heikin-ashi"
+    accessed: "2027-01-03"
+  - title: "Renko Charts - StockCharts ChartSchool"
+    url: "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/renko-charts"
+    accessed: "2027-01-03"
 ---
 
 import CandlestickDemo from '../../../components/charts/CandlestickDemo';
@@ -126,6 +133,38 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 - 실시간 분석에 적합하지 않음
 - 현대 트레이딩에서 사용 빈도 낮음
 
+## 5. 가격을 가공한 차트: 하이킨아시와 렌코
+
+트레이딩 플랫폼에서 자주 보이는 두 차트는 잔파동을 줄이려고 원래 가격을 바꿔 그립니다. 추세는 깔끔해 보이지만, 화면의 값으로 주문을 계산하면 틀립니다.
+
+### 하이킨아시 (Heikin-Ashi)
+
+[하이킨아시](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/heikin-ashi)는 현재 봉의 OHLC와 직전 하이킨아시 봉을 평균해 새 캔들을 만듭니다.
+
+- 종가 = (시가 + 고가 + 저가 + 종가) ÷ 4
+- 시가 = (직전 하이킨아시 시가 + 직전 하이킨아시 종가) ÷ 2
+- 고가 = 실제 고가, 하이킨아시 시가, 하이킨아시 종가 중 최댓값
+- 저가 = 실제 저가, 하이킨아시 시가, 하이킨아시 종가 중 최솟값
+
+첫 봉에는 직전 값이 없으므로 시가를 (시가 + 종가) ÷ 2로 둡니다.
+
+| 봉 | 실제 시가 / 고가 / 저가 / 종가 | 하이킨아시 시가 / 고가 / 저가 / 종가 |
+|---|---|---|
+| 1 | 10,000 / 10,400 / 9,900 / 10,300 | 10,150 / 10,400 / 9,900 / 10,150 |
+| 2 | 10,300 / 10,800 / 10,200 / 10,700 | 10,150 / 10,800 / 10,150 / 10,500 |
+
+두 번째 봉의 하이킨아시 종가는 10,500원이지만 실제 종가는 10,700원입니다. 하이킨아시 종가에 체결됐다고 가정한 백테스트는 존재하지 않는 가격으로 거래한 것입니다. 갭도 가려지며, [캔들 반전 패턴](/learn-technical-analysis/05-candlestick-patterns/single-candle/)의 정의를 그대로 적용할 수 없습니다.
+
+### 렌코 (Renko)
+
+[렌코](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/renko-charts)는 가격이 정해진 크기만큼 움직일 때만 벽돌을 하나 그립니다. 벽돌 크기가 1,000원이면 50,000원에서 50,900원까지 올라도 아무것도 그리지 않고, 51,000원이 되어야 벽돌이 생깁니다. 포인트 앤 피겨처럼 시간 간격이 일정하지 않습니다.
+
+- 벽돌 크기를 작게 하면 잔파동이 늘고, 크게 하면 전환을 늦게 알게 됩니다.
+- 벽돌 크기를 ATR로 정하면 ATR이 바뀔 때 과거의 벽돌까지 다시 그려질 수 있습니다. 과거 화면에서 본 신호가 당시에도 있었다고 단정할 수 없습니다.
+- 렌코의 10기간 이동평균은 최근 10거래일이 아니라 최근 10개 벽돌의 평균입니다.
+
+두 차트는 추세를 훑어보는 보조 화면으로 쓰고, 진입가와 손절가는 일반 캔들이나 호가로 계산합니다. 최소 변동만 기록하는 일본식 차트에는 카기와 삼선전환도도 있습니다.
+
 ## 차트 유형 비교표
 
 | 차트 유형 | 표시 정보 | 시간 축 | 장점 | 적합한 용도 |
@@ -134,6 +173,8 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 | 라인 | 종가 | 있음 | 깔끔한 추세 파악 | 장기 추세, 비교 분석 |
 | 바 (OHLC) | OHLC | 있음 | 공간 효율적 | 장기 데이터 분석 |
 | 포인트앤피겨 | 가격 방향 | 없음 | 노이즈 제거 | 지지/저항, 목표가 |
+| 하이킨아시 | 평균한 OHLC | 있음 | 추세 구분이 쉬움 | 추세 훑어보기 (체결가 계산 불가) |
+| 렌코 | 일정 폭의 가격 변화 | 일정하지 않음 | 작은 변동 제거 | 추세 훑어보기 (체결가 계산 불가) |
 
 ## 직접 확인해보기
 
@@ -253,10 +294,13 @@ import CandlestickDemo from '../../../components/charts/CandlestickDemo';
 1. 캔들스틱 차트는 OHLC 4가지 가격을 직관적으로 표현하며 가장 널리 사용됩니다.
 2. 라인 차트는 종가만 연결하여 전체 추세를 깔끔하게 보여줍니다.
 3. 바 차트는 캔들스틱과 동일한 정보를 다른 형태로 표시합니다.
-4. 차트 유형은 분석 목적과 상황에 따라 선택합니다.
+4. 하이킨아시와 렌코는 가공한 가격을 표시하므로 체결가나 손절가 계산에 쓰지 않습니다.
+5. 차트 유형은 분석 목적과 상황에 따라 선택합니다.
 
 ## 참고 자료
 
 - [Candlestick Charting - Investopedia](https://www.investopedia.com/trading/candlestick-charting-what-is-it/)
 - [Chart Types - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/what-are-charts)
 - [Types of Charts - BabyPips](https://www.babypips.com/learn/forex/types-of-charts)
+- [Heikin-Ashi Candlesticks - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/heikin-ashi)
+- [Renko Charts - StockCharts ChartSchool](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/renko-charts)

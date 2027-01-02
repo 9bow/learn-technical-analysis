@@ -26,6 +26,9 @@ references:
   - title: "Bailey & López de Prado - The Deflated Sharpe Ratio"
     url: "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf"
     accessed: "2026-12-31"
+  - title: "Neely, Weller & Ulrich (2009) - The Adaptive Markets Hypothesis"
+    url: "https://econpapers.repec.org/RePEc:cup:jfinqa:v:44:y:2009:i:02:p:467-488_09"
+    accessed: "2027-01-03"
 ---
 
 차트 패턴과 지표가 널리 쓰인다는 사실은 수익성의 증거가 아닙니다. 이 장은 기술적 규칙을 검증한 연구를 살펴보고, 자신의 백테스트와 다른 사람의 성과 주장을 읽는 기준을 세웁니다. 백테스트를 만드는 절차는 [백테스팅 기초](/learn-technical-analysis/06-advanced/backtesting-basics/)에서 다룹니다.
@@ -51,11 +54,14 @@ references:
 | [Lo, Mamaysky & Wang(2000)](https://www.nber.org/papers/w7613) | 1962~1996년 미국 주식, 패턴을 알고리즘으로 식별 | 일부 패턴이 추가 정보를 제공. 매매 수익을 증명한 것은 아님 |
 | [Park & Irwin(2007)](https://econpapers.repec.org/RePEc:bla:jecsur:v:21:y:2007:i:4:p:786-826) | 현대적 연구 95편 검토 | 긍정 56편, 부정 20편, 혼재 19편. 다수의 연구에 검증 절차상 문제가 있다고 지적 |
 | [Marshall, Young & Rose(2007)](https://econpapers.repec.org/RePEc:ris:jofitr:0834) | 미국 대형주의 캔들 신호 | 캔들 신호만 사용한 매매는 대체로 이익을 내지 못함 |
+| [Neely, Weller & Ulrich(2009)](https://econpapers.repec.org/RePEc:cup:jfinqa:v:44:y:2009:i:02:p:467-488_09) | 외환 시장, 이전 연구의 규칙을 발표 이후 기간에서 다시 시험 | 1970\~80년대의 초과수익은 데이터 마이닝만의 결과가 아니었음. 필터와 이동평균 규칙의 수익은 1990년대 초까지 사라짐 |
 | [Bajgrowicz & Scaillet(2012)](https://econpapers.repec.org/RePEc:eee:jfinec:v:106:y:2012:i:3:p:473-491) | 1897년 이후 다우지수, 거짓 발견 비율 통제 | 미래에 가장 좋을 규칙을 미리 고를 수 없었고, 표본 내 성과도 낮은 거래비용으로 상쇄됨 |
 
 긍정적인 결과가 더 많다는 것만으로 결론을 내릴 수 없습니다. 좋은 결과가 출판되기 쉽고, 같은 지수를 반복해서 사용한 연구가 많기 때문입니다. 반대로 단순 규칙이 다우지수에서 실패했다는 결과가 모든 시장과 전략에 적용되는 것도 아닙니다.
 
 발표된 규칙은 약해질 수도 있습니다. [McLean & Pontiff(2016)](https://doi.org/10.1111/jofi.12365)는 주식 수익률을 예측한다고 알려진 변수 97개를 조사했습니다. 이 변수로 만든 포트폴리오의 수익률은 원래 표본 밖에서 26%, 논문 출판 후에는 58% 낮았습니다. 이 연구의 변수는 기술적 지표에 한정되지 않습니다.
+
+적응적 시장 가설(Adaptive Markets Hypothesis)은 이런 변화를 설명하는 관점입니다. 시장의 효율성을 고정된 상태로 보지 않고, 참여자가 경쟁하고 배우면서 이익 기회가 생겼다가 사라진다고 봅니다. 위의 외환 연구는 결과가 효율적 시장 가설보다 이 가설에 맞는다고 해석했습니다. 과거에 진짜였던 규칙도 지금은 작동하지 않을 수 있으므로, 전체 기간의 평균 성과와 함께 최근 구간의 성과를 따로 봐야 합니다.
 
 ## 성과를 부풀리는 요인
 
@@ -147,6 +153,7 @@ $$P = 1 - (1 - 0.05)^N$$
 - [Lo, Mamaysky & Wang (2000)](https://www.nber.org/papers/w7613)
 - [Park & Irwin (2007)](https://econpapers.repec.org/RePEc:bla:jecsur:v:21:y:2007:i:4:p:786-826)
 - [Marshall, Young & Rose (2007)](https://econpapers.repec.org/RePEc:ris:jofitr:0834)
+- [Neely, Weller & Ulrich (2009)](https://econpapers.repec.org/RePEc:cup:jfinqa:v:44:y:2009:i:02:p:467-488_09)
 - [Bajgrowicz & Scaillet (2012)](https://econpapers.repec.org/RePEc:eee:jfinec:v:106:y:2012:i:3:p:473-491)
 - [McLean & Pontiff (2016)](https://doi.org/10.1111/jofi.12365)
 - [Bailey & López de Prado - The Deflated Sharpe Ratio](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf)
