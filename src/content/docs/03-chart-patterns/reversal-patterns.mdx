@@ -20,6 +20,12 @@ references:
   - title: "Chart Patterns - BabyPips"
     url: "https://www.babypips.com/learn/forex/chart-patterns"
     accessed: "2026-03-21"
+  - title: "Head-and-Shoulders Tops - Thomas Bulkowski"
+    url: "https://thepatternsite.com/hst.html"
+    accessed: "2027-01-03"
+  - title: "Triple Tops - Thomas Bulkowski"
+    url: "https://thepatternsite.com/tt.html"
+    accessed: "2027-01-03"
 ---
 
 import PatternHighlight from '../../../components/charts/PatternHighlight';
@@ -47,14 +53,14 @@ import PatternHighlight from '../../../components/charts/PatternHighlight';
 ### 패턴 구성 요소
 
 ```
-     Head (머리)
-      /\
-     /  \
-    /    \
-   /  LS  \  RS
-  /   /\   /\
- /   /  \ /  \
-------Neckline------
+             Head (머리)
+                /\
+     LS        /  \        RS
+     /\       /    \       /\
+    /  \     /      \     /  \
+   /    \   /        \   /    \
+--/------\-/----------\-/------\-- Neckline
+ /                              \  하향 이탈
 ```
 
 | 구성 요소 | 설명 |
@@ -98,17 +104,17 @@ $$\text{목표가} = \text{넥라인 돌파가} - (\text{머리 고점} - \text{
 
 ## 2. 역 헤드앤숄더 (Inverse Head and Shoulders)
 
-역 헤드앤숄더는 헤드앤숄더를 뒤집은 형태로, 하락 추세 이후 상승 반전을 예고합니다. [StockCharts](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns)는 이를 하락 추세에서 가장 강력한 반전 신호 중 하나로 분류합니다.
+역 헤드앤숄더는 헤드앤숄더를 뒤집은 형태로, 하락 추세 이후 상승 반전을 예고합니다. [StockCharts](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/head-and-shoulders-bottom)는 천장형보다 바닥형에서 거래량이 더 중요하며, 거래량이 늘지 않은 넥라인 돌파는 의심해야 한다고 설명합니다.
 
 ```
-------Neckline------
-   \   \/   \/
-    \  RS   LS
-     \      /
-      \    /
-       \  /
-        \/
-      Head (머리)
+ \                              /  상향 돌파
+--\------/-\----------/-\------/-- Neckline
+   \    /   \        /   \    /
+    \  /     \      /     \  /
+     \/       \    /       \/
+     LS        \  /        RS
+                \/
+             Head (머리)
 ```
 
 ### 역 헤드앤숄더 거래량 특성
@@ -192,7 +198,7 @@ $$\text{목표가} = \text{넥라인} + (\text{넥라인} - \text{저점})$$
 
 ## 4. 트리플 탑 (Triple Top)과 트리플 바텀 (Triple Bottom)
 
-트리플 탑/바텀은 더블 탑/바텀보다 형성 기간이 길고 신뢰도가 높은 패턴입니다. 세 번의 시도 끝에도 돌파에 실패했다는 것은 해당 수준의 저항/지지가 매우 강하다는 의미입니다.
+트리플 탑/바텀은 비슷한 가격대에서 세 번 돌파에 실패한 패턴이며, 보통 더블 탑/바텀보다 형성 기간이 깁니다. 시도 횟수가 많으니 더 믿을 만하다는 설명이 흔하지만, 아래의 공개 집계에서 트리플 탑은 더블 탑보다 뚜렷하게 낫지 않습니다.
 
 ### 트리플 탑 (Triple Top)
 
@@ -210,7 +216,7 @@ $$\text{목표가} = \text{넥라인} + (\text{넥라인} - \text{저점})$$
 - 세 고점이 거의 같은 가격대를 형성합니다
 - 각 반등 시 거래량이 점차 감소합니다
 - 두 개의 저점을 연결한 넥라인을 하향 돌파 시 확인됩니다
-- 더블 탑보다 형성 기간이 길어 더 강한 반전 신호로 여겨집니다
+- 더블 탑보다 형성 기간이 깁니다
 
 ### 트리플 바텀 (Triple Bottom)
 
@@ -228,9 +234,37 @@ $$\text{목표가} = \text{넥라인} + (\text{넥라인} - \text{저점})$$
 | 비교 항목 | 더블 탑 | 트리플 탑 |
 |---------|--------|---------|
 | 형성 기간 | 상대적으로 짧음 | 상대적으로 길음 |
-| 신호 강도 | 중간 | 높음 |
-| 발생 빈도 | 높음 | 낮음 |
-| 목표가 신뢰도 | 중간 | 높음 |
+| 확인 조건 | 두 고점 사이의 저점 이탈 | 두 저점을 이은 넥라인 이탈 |
+| 손익분기 실패율 | 20%(이브·이브), 25%(아담·아담) | 25% |
+| 목표가 도달률 | 43%(이브·이브), 64%(아담·아담) | 49% |
+
+마지막 두 행은 이 절 끝에서 설명할 Bulkowski의 집계입니다. 아담은 뾰족하고 좁은 고점, 이브는 둥글고 넓은 고점을 뜻합니다.
+
+### 원형 바닥과 컵앤핸들
+
+[원형 바닥(Rounding Bottom)](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rounding-bottom)은 어깨가 보이지 않는 완만한 바닥으로, 접시형 바닥이라고도 합니다. 몇 달에 걸쳐 만들어지므로 주봉에서 찾습니다. 하락과 상승에 비슷한 시간이 걸리고, 하락이 시작된 고점을 넘을 때 확인됩니다.
+
+[컵앤핸들(Cup with Handle)](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/cup-with-handle)은 모양이 비슷하지만 상승 추세 중에 나오는 지속 패턴입니다. U자형 컵의 오른쪽에서 짧은 되돌림(핸들)이 생기고, 핸들의 저항을 넘을 때 확인됩니다. 목표가는 컵의 오른쪽 고점에서 바닥까지의 깊이를 돌파 가격에 더해 계산합니다. 오른쪽 고점이 20,000원, 바닥이 16,000원이고 20,000원에서 돌파하면 20,000 + 4,000 = 24,000원입니다.
+
+두 패턴은 완성 전에는 단순한 횡보와 구분하기 어렵고, 경계를 어디로 잡느냐에 따라 깊이와 목표가가 달라집니다.
+
+### 공개 집계로 본 반전 패턴의 실패율
+
+Thomas Bulkowski는 미국 주식의 강세장에서 패턴별 결과를 집계해 공개합니다. 손익분기 실패율은 돌파 후 예상 방향으로 5%도 움직이지 못한 비율입니다.
+
+| 패턴 | 손익분기 실패율 | 평균 변동 | 목표가 도달률 | 표본 |
+|---|---:|---:|---:|---:|
+| [헤드앤숄더 탑](https://thepatternsite.com/hst.html) | 19% | -16% | 51% | 2,800건 이상 |
+| [헤드앤숄더 바텀](https://thepatternsite.com/hsb.html) | 11% | +45% | 71% | 3,197건 |
+| [더블 탑(이브·이브)](https://thepatternsite.com/eedt.html) | 20% | -16% | 43% | 942건 |
+| [더블 탑(아담·아담)](https://thepatternsite.com/aadt.html) | 25% | -15% | 64% | 1,114건 |
+| [더블 바텀(이브·이브)](https://thepatternsite.com/eedb.html) | 12% | +50% | 65% | 952건 |
+| [트리플 탑](https://thepatternsite.com/tt.html) | 25% | -14% | 49% | 1,964건 |
+| [트리플 바텀](https://thepatternsite.com/tb.html) | 13% | +46% | 74% | 2,500건 이상 |
+| [원형 바닥](https://thepatternsite.com/roundb.html) | 4% | +48% | 65% | 990건 |
+| [컵앤핸들(지속형)](https://thepatternsite.com/cup.html) | 5% | +54% | 61% | 913건 |
+
+이 표는 승률표가 아닙니다. 평균 변동은 [돌파 다음 날 시가에서 추세가 끝난 극값까지](https://thepatternsite.com/glossary.html) 잰 값입니다. 극값은 지나간 뒤에야 알 수 있으므로 실제로는 그 가격에 청산하기 어렵습니다. 거래비용은 따로 빼서 계산해야 합니다. 강세장의 표본이므로 상승 패턴이 더 좋아 보이는 것은 시장 전체의 상승을 포함한 결과일 수 있습니다. 원형 바닥과 컵앤핸들의 낮은 실패율도 완성된 패턴만 센 결과이므로, 형성 도중에 진입한 거래에는 적용되지 않습니다. 사람이 패턴을 골라낸 집계여서 한국 주식이나 가상자산에서 같은 값이 나온다고 볼 수도 없습니다. 읽을 만한 결론은 천장형 패턴의 목표가가 절반 안팎에서만 달성됐다는 점입니다. 학술 연구의 결과는 [기술적 분석의 증거와 한계](/learn-technical-analysis/06-advanced/evidence-and-limits/)에서 다룹니다.
 
 ---
 
@@ -415,8 +449,8 @@ $$RR = \frac{75{,}200 - 62{,}700}{81{,}810 - 75{,}200} = \frac{12{,}500}{6{,}610
 ## 핵심 요약
 
 - **헤드앤숄더는** 세 개의 고점(왼쪽 어깨-머리-오른쪽 어깨)으로 구성되며, 넥라인 돌파와 거래량 감소 패턴이 신뢰도의 핵심입니다
-- **더블 탑/바텀은** M자 또는 W자 형태로 두 번의 극값 이후 지지/저항선 돌파로 확인되며, 외환 시장에서 특히 자주 관찰됩니다
-- **트리플 탑/바텀은** 더블 탑/바텀보다 형성 기간이 길고 신뢰도가 높으며, 세 번의 극값을 통해 강한 지지/저항을 확인합니다
+- **더블 탑/바텀은** M자 또는 W자 형태로 두 번의 극값 이후 지지/저항선 돌파로 확인됩니다
+- **트리플 탑/바텀은** 세 번의 극값으로 같은 지지/저항을 시험한 형태입니다. 공개 집계에서 트리플 탑의 손익분기 실패율은 25%로 더블 탑보다 낮지 않았습니다
 - **목표가 측정은** 패턴 높이(극값과 넥라인의 차이)를 돌파 지점에 적용하는 방식으로, 거래량 확인과 함께 사용할 때 신뢰도가 높아집니다
 
 ---
@@ -427,3 +461,5 @@ $$RR = \frac{75{,}200 - 62{,}700}{81{,}810 - 75{,}200} = \frac{12{,}500}{6{,}610
 - [Chart Patterns - StockCharts Chart School](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns)
 - [Chart Patterns - BabyPips](https://www.babypips.com/learn/forex/chart-patterns)
 - [Double Top and Double Bottom - Investopedia](https://www.investopedia.com/terms/d/doubletop.asp)
+- [Head-and-Shoulders Tops - Thomas Bulkowski](https://thepatternsite.com/hst.html)
+- [Triple Tops - Thomas Bulkowski](https://thepatternsite.com/tt.html)
